@@ -23,7 +23,8 @@ ITER = 250000
 START = 9.5          # 每支官方影片前 9 秒是片頭（Logo、單一級照顧服務員、項目名稱卡淡出），9.5 秒起是應檢人進場讀試題
 
 # 單元 → 影片（Google 雲端硬碟檔案 ID）放在 data/officialdemo_ids.json（data/ 不進 git，ID 不公開）：
-#   {"01": [{"key": "01", "label": "生命徵象測量", "drive": "<檔案 ID>", "file": "01_生命徵象測量.mp4"}], "06": [女性, 男性], …}
+#   {"01": [{"key": "01", "label": "生命徵象測量", "drive": "<檔案 ID>", "file": "01_生命徵象測量.mp4", "trimmed": true}], "06": [女性, 男性], …}
+# 雲端上放的是剪掉片頭的剪輯版（trimmed: true，從 0 秒播）；start 仍是本機原始影片要跳過的秒數。
 IDS = os.path.join(HERE, "data", "officialdemo_ids.json")
 
 
