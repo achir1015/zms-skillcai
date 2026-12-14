@@ -1,4 +1,4 @@
-# 資料助秘長期照顧服務員技術士考試動漫CAI
+# 資料助秘長期照顧服務員技術士考試動漫CAI https://achir1015.github.io/zms-skillcai/
 <img width="640" height="360" alt="image" src="https://github.com/user-attachments/assets/2ce37f9d-743c-41c3-af17-266adc1d3684" />
 說明
 
