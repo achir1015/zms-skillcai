@@ -1,0 +1,170 @@
+{
+ "unit": "04",
+ "scenes": {
+  "s1": {
+   "wide": "In a bright hospital day lounge the grandmother sits in a wheelchair at a table, a thin clear nasogastric tube taped to her nose; the male caregiver crouches beside her asking about lunch, and her granddaughter stands behind her smiling.",
+   "wide_motion": "the caregiver asks with a friendly smile, the grandmother nods and smiles, the granddaughter laughs softly, slow camera push-in",
+   "pose": {
+    "cg_m": "crouching beside the wheelchair, friendly, asking",
+    "patient_f": "sitting in a wheelchair, thin nasogastric tube taped to her nose, smiling",
+    "family_f": "standing behind the wheelchair, smiling"
+   },
+   "inserts": {
+    "0": {
+     "frame": "s1_patient_f"
+    }
+   }
+  },
+  "s2": {
+   "wide": "In a clean hospital teaching kitchen with a stainless steel sink, a small gas stove, a cutting board and a knife, the male caregiver washes bowls one by one under a gentle stream of running water; the female caregiver stands beside him supervising.",
+   "wide_motion": "the caregiver rinses a bowl under a gentle stream of water and stacks it, the female caregiver points and nods, slow camera push-in",
+   "pose": {
+    "cg_m": "at the sink washing a bowl under running water, careful",
+    "cg_f": "standing beside the sink, supervising, instructive"
+   },
+   "inserts": {
+    "0": {
+     "frame": "s2_cg_m"
+    }
+   }
+  },
+  "s3": {
+   "wide": "In the hospital teaching kitchen the male caregiver finely minces fish and green vegetables on a cutting board next to a small pot of rice porridge on a gas stove; the granddaughter stands beside him watching and taking notes.",
+   "wide_motion": "the caregiver minces the vegetables finely with a knife, the porridge simmers in the pot, the granddaughter watches closely, slow camera push-in",
+   "pose": {
+    "cg_m": "mincing vegetables on a cutting board, explaining",
+    "family_f": "watching and taking notes on her phone, curious"
+   },
+   "inserts": {
+    "1": {
+     "prompt": "Close-up of a cutting board with finely minced white fish and finely chopped green leafy vegetables, tiny pieces about 2 to 5 millimetres, a kitchen knife beside them, and a small pot of thick rice porridge simmering in the background. Only hands visible, no faces.",
+     "motion": "the knife minces the vegetables finely, steam rises, slow push-in"
+    }
+   }
+  },
+  "s4": {
+   "wide": "In the hospital teaching kitchen the male caregiver turns off a small gas stove under a pot of thick fish and vegetable porridge; the female caregiver and the granddaughter stand beside him watching.",
+   "wide_motion": "the caregiver turns the stove knob off and then the gas valve, the flame goes out, the female caregiver raises a finger in emphasis, slow camera push-in",
+   "pose": {
+    "cg_m": "turning off the gas stove, careful",
+    "cg_f": "raising one finger, serious, emphasizing a point",
+    "family_f": "nodding, attentive"
+   }
+  },
+  "s5": {
+   "wide": "In the hospital teaching kitchen the male caregiver tastes the porridge from a separate small bowl and spoon, beside a tray holding a spoon, an empty bowl, tissues, a bib and a cup of water; the granddaughter looks at the tray curiously.",
+   "wide_motion": "the caregiver tastes from a small bowl and nods, then ladles porridge into a new bowl, the granddaughter points at the empty bowl curiously, slow camera push-in",
+   "pose": {
+    "cg_m": "tasting porridge from a small spoon, then serving",
+    "family_f": "curious, pointing at an empty bowl on the tray"
+   },
+   "fix": {
+    "prompt": "Edit image 1. Keep the room, lighting and camera angle. Keep only these people: ONE male caregiver in an orange vest tasting porridge, and the young woman in a beige cardigan. Remove every other person completely (any duplicate of someone, any second elderly woman, anyone standing in a hospital gown, anyone lying in a bed) and fill in the background naturally. Each person appears exactly once; nobody is lying down.",
+    "refs": []
+   }
+  },
+  "s6": {
+   "wide": "In the hospital day lounge the grandmother sits upright in a wheelchair at a table wearing a bib; the male caregiver sits beside her at eye level testing a drop of porridge on the inside of his wrist, a bowl of porridge on the table.",
+   "wide_motion": "the caregiver drips a little porridge on the inside of his wrist and nods, then picks up the spoon, the grandmother waits with a smile, slow camera push-in",
+   "pose": {
+    "cg_m": "sitting beside the patient, testing temperature on his inner wrist",
+    "patient_f": "sitting upright in a wheelchair wearing a bib, smiling"
+   },
+   "inserts": {
+    "1": {
+     "prompt": "Close-up of a caregiver dripping a small amount of warm rice porridge from a spoon onto the inside of his own wrist to test the temperature, a bowl of fish porridge on the table. No faces.",
+     "motion": "a drop of porridge falls onto the inner wrist, slow push-in"
+    }
+   }
+  },
+  "s7": {
+   "wide": "In the hospital day lounge the male caregiver sits beside the grandmother at eye level feeding her half a spoonful of porridge; on the table are the porridge bowl and a second empty bowl; the granddaughter stands behind watching.",
+   "wide_motion": "the caregiver gently brings a half spoonful to her lips, she eats slowly, he places leftover porridge in the empty bowl, slow camera push-in",
+   "pose": {
+    "cg_m": "seated, feeding with a spoon, patient and gentle",
+    "patient_f": "sitting upright, eating slowly from the spoon, wearing a bib",
+    "family_f": "standing, watching with understanding"
+   }
+  },
+  "s8": {
+   "wide": "In the hospital day lounge the grandmother sits upright in a wheelchair rinsing her mouth from a cup of water and spitting gently into a bowl held by the male caregiver; a TV is on in the background.",
+   "wide_motion": "the grandmother rinses and spits into the bowl, the caregiver dabs her mouth with a tissue, slow camera push-in",
+   "pose": {
+    "cg_m": "holding a bowl and a tissue, caring",
+    "patient_f": "sitting upright, rinsing her mouth, wearing a bib"
+   }
+  },
+  "s9": {
+   "wide": "In the hospital teaching kitchen the male caregiver pours leftover porridge into a lidded food waste bin and wipes the counter dry; the female caregiver stands beside him explaining.",
+   "wide_motion": "the caregiver scrapes the leftovers into the bin and wipes the sink dry, the female caregiver shakes her head and wags a finger, slow camera push-in",
+   "pose": {
+    "cg_m": "wiping the counter dry, attentive",
+    "cg_f": "wagging a finger, explaining hygiene rules"
+   }
+  },
+  "s10": {
+   "wide": "In the hospital day lounge the male caregiver sits beside the grandmother in her wheelchair holding a plastic weekly pill organizer and a single tablet, checking it carefully; the thin nasogastric tube is taped to her nose.",
+   "wide_motion": "the caregiver opens the lunch compartment of the pill box and examines the tablet, explains to the grandmother, slow camera push-in",
+   "pose": {
+    "cg_m": "holding a pill organizer, checking a tablet, explaining",
+    "patient_f": "sitting in a wheelchair, nasogastric tube taped to her nose, listening"
+   }
+  },
+  "s11": {
+   "wide": "In the hospital teaching kitchen the male caregiver grinds a tablet into fine powder with a white ceramic mortar and pestle, beside a small plastic medicine cup; the granddaughter watches.",
+   "wide_motion": "the caregiver grinds the tablet, scrapes the powder into the medicine cup and stirs in water, slow camera push-in",
+   "pose": {
+    "cg_m": "grinding medicine with a mortar and pestle, focused",
+    "family_f": "watching closely, learning"
+   },
+   "inserts": {
+    "0": {
+     "prompt": "Close-up of hands grinding a white tablet into fine powder in a small white ceramic mortar with a pestle, a small clear plastic 30 ml medicine cup beside it. No faces.",
+     "motion": "the pestle grinds in circles, slow push-in"
+    }
+   }
+  },
+  "s12": {
+   "wide": "In the hospital day lounge the grandmother sits upright in a wheelchair with a thin nasogastric tube taped to her nose; the male caregiver sits beside her holding the end of the tube folded over, with a large plastic feeding syringe; the female caregiver stands watching.",
+   "wide_motion": "the caregiver unpins the tube, folds it, attaches the syringe and gently pulls back the plunger, the female caregiver watches carefully, slow camera push-in",
+   "pose": {
+    "cg_m": "holding a nasogastric tube and a feeding syringe, careful",
+    "patient_f": "sitting upright, calm, nasogastric tube taped to her nose",
+    "cg_f": "standing, watching carefully, instructive"
+   },
+   "inserts": {
+    "0": {
+     "frame": "s12_cg_m"
+    }
+   }
+  },
+  "s13": {
+   "wide": "In the hospital day lounge the male caregiver holds a plunger-less feeding syringe barrel upright above the grandmother's shoulder, connected to her nasogastric tube, and pours medicine water into it so it flows down by gravity; the granddaughter watches.",
+   "wide_motion": "the caregiver pours liquid into the syringe barrel and it flows slowly down the tube, he holds it steady, slow camera push-in",
+   "pose": {
+    "cg_m": "holding a syringe barrel up high, pouring liquid in, careful",
+    "patient_f": "sitting upright calmly in a wheelchair",
+    "family_f": "watching, learning"
+   },
+   "inserts": {
+    "0": {
+     "prompt": "Close-up of a clear plastic feeding syringe barrel without a plunger held upright, attached to a thin clear nasogastric tube, with light brown medicine liquid flowing slowly down by gravity. No faces.",
+     "motion": "the liquid level slowly drops in the barrel, slow push-in"
+    }
+   },
+   "fix": {
+    "prompt": "Edit image 1. Keep the room, lighting and camera angle. Keep only these people: the male caregiver in an orange vest, the elderly grandmother with grey hair in a bun in a patterned hospital gown and lavender cardigan, SITTING in a wheelchair, and one young woman in a beige cardigan. Remove every other person completely (any duplicate of someone, any second elderly woman, anyone standing in a hospital gown, anyone lying in a bed) and fill in the background naturally. Each person appears exactly once; nobody is lying down.",
+    "refs": []
+   }
+  },
+  "s14": {
+   "wide": "In the hospital day lounge the female caregiver stands beside the grandmother in her wheelchair explaining to the granddaughter, who smiles happily; the grandmother smiles with relief.",
+   "wide_motion": "the female caregiver explains warmly, the granddaughter claps her hands gently, the grandmother smiles, slow camera push-in",
+   "pose": {
+    "cg_f": "explaining warmly, counting on her fingers",
+    "patient_f": "sitting in a wheelchair, relieved smile",
+    "family_f": "happy, confident"
+   }
+  }
+ }
+}

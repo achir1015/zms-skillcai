@@ -1,0 +1,121 @@
+{
+ "unit": "00",
+ "scenes": {
+  "s1": {
+   "wide": "In the afternoon at a bright hospital nurses' station the male caregiver holds a technician exam application form and looks worried; the female caregiver stands beside him smiling and explaining.",
+   "wide_motion": "the male caregiver looks at the form anxiously, the female caregiver smiles and holds up her hands as if showing hand washing, slow camera push-in",
+   "pose": {
+    "cg_m": "holding a form, worried",
+    "cg_f": "smiling, holding up her hands, explaining"
+   }
+  },
+  "s2": {
+   "wide": "At a hospital hand-washing sink the female caregiver shows her short clean fingernails while the male caregiver tries to take off a bracelet from his wrist; a roll of white tape sits on the counter.",
+   "wide_motion": "the female caregiver shows her nails, the male caregiver tugs at his bracelet and frowns, she hands him a roll of tape, slow camera push-in",
+   "pose": {
+    "cg_m": "trying to remove a bracelet, puzzled",
+    "cg_f": "showing her short fingernails, instructive"
+   }
+  },
+  "s3": {
+   "wide": "At a hospital hand-washing sink the male caregiver rolls his sleeves up above his elbows while the female caregiver points at the spot a few centimetres above his elbow.",
+   "wide_motion": "the male caregiver rolls up his sleeves, the female caregiver points above his elbow and nods, slow camera push-in",
+   "pose": {
+    "cg_m": "rolling up his sleeves above the elbow",
+    "cg_f": "pointing above the elbow, explaining"
+   }
+  },
+  "s4": {
+   "wide": "At a hospital hand-washing sink with a lever tap and a wall soap dispenser, the female caregiver wets her hands, turns the tap off, then presses one or two drops of hand soap into her palm. She is completely alone in the room; nobody else, no other women, no reflections of people.",
+   "wide_motion": "the caregiver wets her hands, turns off the tap, presses the soap dispenser once and begins to lather, slow camera push-in",
+   "pose": {
+    "cg_f": "at the sink, pressing a soap dispenser, explaining"
+   },
+   "inserts": {
+    "1": {
+     "prompt": "Close-up of hands under a wall-mounted soap dispenser at a hospital sink, one or two drops of hand soap landing in the palm. No faces.",
+     "motion": "a drop of soap falls into the palm, slow push-in"
+    }
+   },
+   "retake": 1
+  },
+  "s5": {
+   "wide": "At a hospital hand-washing sink the female caregiver demonstrates rubbing her soapy hands together palm to palm while the male caregiver copies her beside her.",
+   "wide_motion": "both rub their soapy hands through palms, backs, between the fingers, thumbs and fingertips, the female caregiver counts, slow camera push-in",
+   "pose": {
+    "cg_f": "rubbing soapy hands, demonstrating, counting",
+    "cg_m": "rubbing soapy hands quickly, eager"
+   },
+   "inserts": {
+    "1": {
+     "prompt": "Close-up of soapy hands interlacing the fingers and rubbing between the fingers at a hospital sink, white lather. No faces.",
+     "motion": "fingers interlace and rub back and forth, slow push-in"
+    }
+   }
+  },
+  "s6": {
+   "wide": "At a hospital hand-washing sink, two people: on the left the male caregiver in an orange vest and navy polo rubbing his soapy palms over the sink, on the right the female nurse in light blue scrubs standing beside him, holding up one finger as she explains.",
+   "wide_motion": "the male caregiver rubs his palms carefully, the nurse raises one finger and explains, slow camera push-in",
+   "pose": {
+    "cg_m": "rubbing his palms carefully, determined",
+    "nurse_f": "raising one finger, explaining seriously"
+   },
+   "retake": 1
+  },
+  "s7": {
+   "wide": "At a hospital hand-washing sink the female caregiver rinses her hands under running water, rubbing palms and backs alternately as the foam washes away. She is completely alone in the room; nobody else, no other women, no reflections of people.",
+   "wide_motion": "water runs over her hands as she rubs them alternately, foam rinsing off, slow camera push-in",
+   "pose": {
+    "cg_f": "rinsing her hands under running water, explaining"
+   },
+   "retake": 1
+  },
+  "s8": {
+   "wide": "At a hospital hand-washing sink with an ordinary lever tap, the female caregiver cups clean water in both hands and splashes it over the tap handle; the male caregiver watches and nods.",
+   "wide_motion": "the caregiver cups water and pours it over the tap handle, then turns the tap off, the male caregiver nods, slow camera push-in",
+   "pose": {
+    "cg_f": "cupping water in both hands, explaining",
+    "cg_m": "watching, understanding"
+   },
+   "inserts": {
+    "0": {
+     "prompt": "Close-up of two cupped hands pouring clean water over the handle of a hospital lever tap. No faces.",
+     "motion": "water pours over the tap handle, slow push-in"
+    }
+   }
+  },
+  "s9": {
+   "wide": "At a hospital sink with an automatic sensor tap, the male caregiver points at the tap with a questioning look; the female nurse stands beside him explaining.",
+   "wide_motion": "the male caregiver points at the sensor tap, the nurse shakes her head and explains, slow camera push-in",
+   "pose": {
+    "cg_m": "pointing at a sensor tap, curious",
+    "nurse_f": "explaining, shaking her head slightly"
+   }
+  },
+  "s10": {
+   "wide": "At a hospital hand-washing sink the male caregiver, having dried his hands with a paper towel, sees it land next to a pedal-operated rubbish bin and reaches down for it, while the female caregiver stops him with a raised hand.",
+   "wide_motion": "the paper towel misses the pedal bin, the male caregiver bends to pick it up, the female caregiver stops him, slow camera push-in",
+   "pose": {
+    "cg_m": "bending toward a dropped paper towel, embarrassed",
+    "cg_f": "raising a hand to stop him, firm but kind"
+   }
+  },
+  "s11": {
+   "wide": "At the bright hospital nurses' station three people stand in front of a hand-washing poster on the wall: the female nurse from the reference in pale sky-blue scrubs with a stethoscope pointing at the poster; the male caregiver from the reference miming hand rubbing; and between them a 40-year-old Taiwanese female caregiver with short dark hair wearing an orange vest over a teal polo shirt and a navy apron, counting on her fingers.",
+   "wide_motion": "the nurse points to the poster, the female caregiver counts on her fingers, the male caregiver mimes rubbing his hands, slow camera push-in",
+   "pose": {
+    "nurse_f": "pointing at a poster, encouraging",
+    "cg_f": "counting steps on her fingers",
+    "cg_m": "miming hand washing, confident"
+   },
+   "retake": 2,
+   "retakes": {
+    "nurse_f": 1
+   },
+   "wide_refs": [
+    "nurse_f",
+    "cg_m"
+   ]
+  }
+ }
+}

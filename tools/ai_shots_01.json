@@ -1,0 +1,168 @@
+{
+ "unit": "01",
+ "scenes": {
+  "s1": {
+   "wide": "Early afternoon in a bright hospital ward: the elderly grandmother has just woken from a nap, lying in the bed under a light blue blanket, looking uneasy; her granddaughter stands at the bedside reaching for the white nurse-call button on the wall.",
+   "wide_motion": "the granddaughter leans in worriedly and presses the call button, the grandmother shifts uneasily in bed, slow camera push-in, soft daylight",
+   "pose": {
+    "patient_f": "lying in bed propped on a pillow, frowning slightly, feeling unwell",
+    "family_f": "standing by the bed, worried, comforting her grandmother, wearing a beige knit cardigan over a white top and jeans exactly like her reference, NOT scrubs"
+   },
+   "retakes": {
+    "family_f": 1
+   }
+  },
+  "s2": {
+   "wide": "In the hospital ward the male caregiver stands at the foot of the bed explaining kindly to the grandmother lying in bed, keeping his hands to himself and not touching the bed rail; the female nurse stands behind him watching approvingly.",
+   "wide_motion": "the caregiver explains with a gentle smile and small hand gestures, the grandmother nods from the bed, the nurse nods, slow camera push-in",
+   "pose": {
+    "cg_m": "standing a step away from the bed, hands held in front of him, explaining politely",
+    "patient_f": "lying in bed, nodding gently",
+    "nurse_f": "standing behind, arms relaxed, nodding approvingly"
+   },
+   "retakes": {
+    "cg_m": 1
+   }
+  },
+  "s3": {
+   "wide": "In a clean hospital utility room the male caregiver places five items on a stainless steel tray: a white digital ear thermometer, a box of ear thermometer probe covers, a record sheet on a clipboard, a pen, and an automatic electronic upper-arm blood pressure monitor with its grey cuff; the female nurse checks the tray.",
+   "wide_motion": "the caregiver sets each item on the tray one by one and writes on the clipboard, the nurse points at the tray and nods, slow camera push-in",
+   "pose": {
+    "cg_m": "holding a clipboard and pen, counting supplies on a tray",
+    "nurse_f": "pointing at the supply tray, instructive"
+   },
+   "inserts": {
+    "0": {
+     "prompt": "Top-down close-up of a stainless steel tray holding exactly five items neatly arranged: a white digital ear thermometer, a small box of disposable ear probe covers, a record sheet on a clipboard, a black pen, and an automatic electronic upper-arm blood pressure monitor with a grey cuff. Only hands visible, no faces.",
+     "motion": "slow top-down camera push-in, a hand straightens the pen"
+    }
+   },
+   "retakes": {
+    "nurse_f": 1
+   }
+  },
+  "s4": {
+   "wide": "In the hospital ward the beige privacy curtain is drawn around the bed; the male caregiver stands beside the grandmother lying in bed and holds up a white digital ear thermometer, checking it carefully.",
+   "wide_motion": "the caregiver draws the curtain closed, then inspects the ear thermometer and presses its button, the grandmother watches calmly, slow camera push-in",
+   "pose": {
+    "cg_m": "holding a white digital ear thermometer up at chest height, checking it",
+    "patient_f": "lying in bed, calm, watching"
+   },
+   "inserts": {
+    "2": {
+     "prompt": "Close-up of a caregiver's hands fitting a white disposable probe cover tightly onto the tip of a white digital ear thermometer; the small screen shows three dashes. No faces.",
+     "motion": "the hands push the probe cover firmly onto the thermometer tip, slow push-in"
+    }
+   }
+  },
+  "s5": {
+   "wide": "In the hospital ward the male caregiver bends over the grandmother lying in bed, gently steadying her head with one hand and taking an ear temperature with a white digital ear thermometer.",
+   "wide_motion": "the caregiver gently steadies her head, softly pulls the ear back and up and places the thermometer in the ear, the grandmother stays still, slow camera push-in",
+   "pose": {
+    "cg_m": "leaning over the bed, holding an ear thermometer, gentle and focused",
+    "patient_f": "lying on her side on the pillow, calm, keeping still"
+   },
+   "inserts": {
+    "1": {
+     "prompt": "Close-up of the caregiver's fingers gently pulling the elderly woman's outer ear upward and backward to straighten the ear canal, a white ear thermometer in his other hand. Image 2 is the elderly woman, same grey hair.",
+     "with": [
+      "patient_f"
+     ],
+     "motion": "fingers gently pull the ear back and up, slow push-in"
+    }
+   }
+  },
+  "s6": {
+   "wide": "In the hospital ward the male caregiver shows the reading on a white digital ear thermometer to the female nurse, who holds a second ear thermometer; he then writes on a record sheet on a clipboard.",
+   "wide_motion": "the caregiver shows the thermometer screen, the nurse compares and nods, the caregiver writes on the clipboard, slow camera push-in",
+   "pose": {
+    "cg_m": "holding an ear thermometer toward the nurse, then a clipboard",
+    "nurse_f": "holding an ear thermometer, comparing the reading, nodding"
+   }
+  },
+  "s7": {
+   "wide": "In the hospital ward the grandmother lies in bed with her forearm resting flat on the blanket; the male caregiver stands beside the bed and checks her radial pulse at the wrist with three fingers while looking at his wristwatch with a second hand.",
+   "wide_motion": "the caregiver presses three fingertips on her wrist and watches his wristwatch, counting quietly, the grandmother rests, slow camera push-in",
+   "pose": {
+    "cg_m": "standing by the bed, fingertips on the patient's wrist, looking at his wristwatch",
+    "patient_f": "lying in bed, arm resting on the blanket, relaxed"
+   },
+   "inserts": {
+    "1": {
+     "prompt": "Close-up of a caregiver's index, middle and ring fingertips pressing lightly on the thumb side of an elderly woman's inner wrist (radial artery) to count the pulse; her forearm rests flat on a light blue blanket; his wristwatch with a second hand is visible. No faces.",
+     "motion": "fingertips rest steadily on the wrist, the watch second hand ticks, very slow push-in"
+    }
+   }
+  },
+  "s8": {
+   "wide": "In the hospital ward corner the male caregiver writes the pulse on a record sheet on a clipboard while the female nurse stands beside him holding a small notebook, explaining.",
+   "wide_motion": "the caregiver writes quickly, the nurse compares her notes and explains with one raised finger, slow camera push-in",
+   "pose": {
+    "cg_m": "writing on a clipboard, attentive",
+    "nurse_f": "holding a small notebook, explaining with one finger raised"
+   }
+  },
+  "s9": {
+   "wide": "In the hospital ward the male caregiver in an orange vest stands clearly visible at the left side of the bed, his fingers resting on the grandmother's wrist while he watches her chest rise and fall under a smooth light blue blanket; the granddaughter stands on the right side of the bed.",
+   "wide_motion": "the caregiver's fingers stay on the wrist while his eyes watch the blanket rise and fall, the granddaughter watches curiously, slow camera push-in",
+   "pose": {
+    "cg_m": "fingers still on the patient's wrist, glancing at the blanket over her chest",
+    "patient_f": "lying in bed under a smooth blanket, breathing calmly",
+    "family_f": "standing by the bed, curious, about to ask a question"
+   },
+   "retake": 1
+  },
+  "s10": {
+   "wide": "In the hospital ward the male caregiver gently rolls up the sleeve of the grandmother lying in bed; an automatic electronic upper-arm blood pressure monitor sits on the overbed table beside her arm, which rests at heart level on a small pillow.",
+   "wide_motion": "the caregiver rolls up the sleeve, sets the monitor on the table and feels the inside of her elbow, slow camera push-in",
+   "pose": {
+    "cg_m": "rolling up the patient's sleeve, gentle",
+    "patient_f": "lying in bed, arm resting on a small pillow at heart level"
+   }
+  },
+  "s11": {
+   "wide": "In the hospital ward the male caregiver wraps the grey cuff of an electronic blood pressure monitor around the grandmother's bare upper arm, slipping two fingers under the cuff to check it; the female nurse watches.",
+   "wide_motion": "the caregiver wraps the cuff, checks the fit with two fingers, the nurse nods, slow camera push-in",
+   "pose": {
+    "cg_m": "fastening a blood pressure cuff on the patient's upper arm",
+    "patient_f": "lying in bed, arm extended, calm",
+    "nurse_f": "watching closely, nodding with approval"
+   },
+   "inserts": {
+    "1": {
+     "prompt": "Close-up of a grey blood pressure cuff wrapped around an elderly woman's bare upper arm, its lower edge two to three centimetres above the crease of the elbow, and a caregiver sliding two fingers flat under the cuff to check the tightness. No faces.",
+     "motion": "two fingers slide under the cuff and out again, slow push-in"
+    }
+   }
+  },
+  "s12": {
+   "wide": "In the hospital ward corner the male caregiver writes the blood pressure result on a record sheet on a clipboard; the female nurse beside him explains, holding up two fingers.",
+   "wide_motion": "the caregiver writes, the nurse holds up two fingers and explains, slow camera push-in",
+   "pose": {
+    "cg_m": "writing on a clipboard",
+    "nurse_f": "holding up two fingers, explaining"
+   }
+  },
+  "s13": {
+   "wide": "In the bright hospital ward the curtain is open and the bed rail raised; the male caregiver in an orange vest stands beside the bed holding a clipboard, reporting the results kindly to the grandmother lying in the bed, who smiles in relief.",
+   "wide_motion": "the caregiver reports with a warm smile, the grandmother relaxes and smiles, slow camera push-in",
+   "pose": {
+    "cg_m": "standing by the bed, holding a clipboard, reporting kindly",
+    "patient_f": "lying in bed, relieved, smiling",
+    "family_f": "standing by the bed, relieved, smiling"
+   },
+   "retake": 3,
+   "wide_refs": [
+    "cg_m"
+   ]
+  },
+  "s14": {
+   "wide": "At the bright hospital nurses' station the female nurse and the male caregiver review a record sheet together at the counter.",
+   "wide_motion": "the nurse explains while pointing at the record sheet, the caregiver nods and adds a point, slow camera push-in",
+   "pose": {
+    "nurse_f": "standing at the nurses' station, explaining, pointing at a record sheet",
+    "cg_m": "standing at the nurses' station, nodding, attentive"
+   }
+  }
+ }
+}

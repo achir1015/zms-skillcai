@@ -36,6 +36,7 @@ LOOK = {   # 臥床病人在全景只靠文字，外觀要寫清楚
     "patient_m": "a frail 80-year-old Taiwanese grandfather, NOT a young man, wrinkled face, short grey hair, thin metal glasses, blue-and-white striped pajamas",
 }
 RETAKE = {}
+FIXES = {}    # 全景畫好後的第二次修改（名稱 → (提示, 參考圖)）
 WIDE_FIX = {}  # 全景畫好後再修一次：床上病人換成正確的人、拿掉多出來穿睡衣站著的人（名稱 → 病人代號）
 FLUX = {}     # 特寫插入鏡頭中要用 FLUX 畫的（名稱 → 文字）
 SWAP = {}     # 參考影片換人鏡頭（名稱 → {file, t, crop, who, motion}）
@@ -135,6 +136,12 @@ def keyframe(work, name, prompt, bg, cast):
     p = retry(lambda: K.generate("u_tmp_" + os.path.basename(work) + "_" + name, prompt, bg, cast, seed=__import__("zlib").crc32((name + RETAKE.get(name, "")).encode()) % 100000), name)
     shutil.move(p, out)
     print("  畫面", name, "%.0f 秒" % (time.time() - t))
+    if name in FIXES:                           # 分鏡表 "fix"：畫好後再局部修改一次（例：閉上眼睛、移到地板）
+        fp, frefs = FIXES[name]
+        q = retry(lambda: K.generate("u_tmp_" + os.path.basename(work) + "_" + name + "_fx", fp, out, frefs,
+                                     seed=__import__("zlib").crc32((name + "fx" + RETAKE.get(name, "")).encode()) % 100000), name)
+        shutil.move(q, out)
+        print("  畫面", name, "已二次修改")
     for w in WIDE_FIX.get(name, []):            # 第二次局部修改：只換床上的病人（編輯模型做「替換」比一次畫對準）
         fp = "Edit image 1 only slightly. Keep the room, camera angle, lighting and every standing person exactly the same. " \
              "The person lying in the hospital bed must be the person of image 2: %s, same face, same grey hair, same age%s. " \
@@ -221,10 +228,16 @@ def plan(uid):
     for sc in unit["scenes"]:
         ss = spec["scenes"][sc["id"]]
         cast = [c["who"] for c in sc["cast"]]
+        if ss.get("manikin"):        # 分鏡表 "manikin": 這一幕用 CPR 安妮（訓練假人）代替病人，畫面不出現病人
+            cast = [w for w in cast if not w.startswith("patient")]
         # 端莊規則只用在有病人的分鏡：沒病人時寫「病人蓋毛巾」，AI 會憑空多畫一個躺著的人
-        st = style + (" " + spec["modesty"] if spec.get("modesty") and any(w.startswith("patient") for w in cast) else "")
+        seated = {c["who"] for c in sc["cast"] if c["who"].startswith("patient") and c.get("at") != "bed"}
+        st = style + (" " + spec["modesty"] if spec.get("modesty") and any(w.startswith("patient") for w in cast) and not seated else "")
+        if seated:      # 坐著的病人（交誼廳、輪椅）：不要畫成躺床，也不要多畫一個躺著的人
+            st += (" The elderly patient (%s) is fully dressed and SITTING upright in a chair or wheelchair; nobody in this picture is lying down "
+                   "and there is no patient in any bed." % ", ".join(ppl[w] for w in sorted(seated)))
         place = places.get(sc["bg"], "a Taiwanese hospital")
-        inbed = {c["who"] for c in sc["cast"] if c.get("at") == "bed" and sc["bg"] not in ("bathroom", "sink")}   # 浴室、洗手台沒有病床
+        inbed = {c["who"] for c in sc["cast"] if c.get("at") == "bed" and sc["bg"] not in ("bathroom", "sink") and not ss.get("manikin")}   # 浴室、洗手台沒有病床
         # 全景：站著的人給人物設定參考照；臥床病人用文字照設定圖描述（給躺床照片，AI 會整張照抄、把其他人弄不見）
         refl = [w for w in cast if w not in inbed]
         if ss.get("wide_refs") is not None:   # 指定全景要給哪些人的參考照（其他人不出現在全景）
@@ -233,7 +246,10 @@ def plan(uid):
         # 畫圖模型最多吃 3 張圖（場景＋2 個人）：多的人（護理師優先）只用文字描述，否則會畫成只剩一條圍裙
         refl = sorted(refl, key=lambda w: (w.startswith("nurse"), refl.index(w)))
         extra, refl = refl[2:], refl[:2]
-        refs = " ".join("Image %d is %s." % (i + 2, ppl[w]) for i, w in enumerate(refl))
+        refs = " ".join(("Image %d shows only the FACE of %s (%s). This elderly patient appears exactly once in the picture, SITTING in the chair as "
+                         "described; no other elderly person, nobody else wears pajamas, nobody stands in pajamas." % (i + 2, ppl[w], LOOK.get(w, "")))
+                        if w in seated else "Image %d is %s." % (i + 2, ppl[w]) for i, w in enumerate(refl))
+        refl = [w + "@face" if w in seated else w for w in refl]
         refs += "".join(" Also standing with them is %s (no reference image; draw this person from the description)." % ppl[w] for w in extra)
         if inbed and WIDE_BED_REF:            # 臥床病人也給參考照（只取長相與衣服，不照抄房間），避免全景裡病人換人
             refs += " " + " ".join("Image %d shows only what %s looks like (%s): put exactly this same elderly person, same face, hair, glasses "
@@ -251,7 +267,7 @@ def plan(uid):
             RETAKE["%s_%s" % (sc["id"], _n)] = "#%s" % _v
         frames[wide] = (st + " Setting: " + place + ", based on image 1. " + refs + " " + ss["wide"] +
                         (" Everyone stands upright at the sink; nobody is lying down or having their hair washed." if sc["bg"] == "sink" else "") +
-                        " Exactly %d people in total, each appearing only once. Wide establishing shot." % len(cast), sc["bg"],
+                        " Exactly %d people in total, each appearing only once. Wide establishing shot." % (len(cast) + ss.get("extra", 0)), sc["bg"],
                         refl)
         _bed = os.path.join(HERE, "data", "ai", "%s_bed.png" % next(iter(inbed))) if len(inbed) == 1 else ""
         if _bed and os.path.isfile(_bed):   # 臥床病人：拿「病人躺在床上」的固定照片當底圖，鏡頭拉遠再加人（實測病人不會換人、不會多一個）
@@ -264,6 +280,8 @@ def plan(uid):
                             "and the only one lying down. Wide establishing shot.%s" % ("glasses" if _w == "patient_m" else "hair bun", place, _refs, ss["wide"], len(cast),
                             " Relight the whole scene as NIGHT: dark blue night sky and city lights in the window, warm yellow bedside lamp, dim room." if "night" in sc["bg"] else ""),
                             _bed, refl)
+        if ss.get("fix"):
+            FIXES[wide] = (ss["fix"]["prompt"], ss["fix"].get("refs", []))
         inserts = ss.get("inserts", {})
         for k, ln in enumerate(sc["lines"]):
             who = ln["who"]
@@ -297,6 +315,8 @@ def plan(uid):
                 name = "%s_ins%d" % (sc["id"], k)
                 REFCUT[name] = ins["ref"]
                 sh["frame"], sh["motion"], sh["still"], sh["ref"] = name, "ref:%s@%s-%s" % (ins["ref"]["file"], ins["ref"]["start"], ins["ref"]["end"]), False, ins["ref"]
+            elif ins and ins.get("frame"):             # 沿用同單元另一張已畫好的畫面（全景畫不好時，旁白改用近景）
+                sh["frame"], sh["motion"], sh["still"] = ins["frame"], ins.get("motion", "subtle natural movement, gentle hand gestures, slow camera push-in, cinematic"), False
             elif ins and ins.get("svg"):               # 器材位置教學圖（tools/diagrams/uNN.py 自己畫的向量圖），做成靜態圖動畫
                 name = "%s_ins%d" % (sc["id"], k)
                 DIAG[name] = ins["svg"]
@@ -309,10 +329,10 @@ def plan(uid):
                 name = "%s_ins%d" % (sc["id"], k)
                 withs = ins.get("with", [])
                 refs2 = " ".join("Image %d is %s%s%s." % (i + 2, ppl[w], " (%s)" % LOOK[w] if w in LOOK else "",
-                                                        ", same face, hair and clothes, lying in the hospital bed" if w.startswith("patient") else "")
+                                                        (", same face, hair and clothes, sitting upright in a chair" if w in seated else ", same face, hair and clothes, lying in the hospital bed") if w.startswith("patient") else "")
                                  for i, w in enumerate(withs))
                 refs2 += " Only the people in the reference images may appear (hands of the caregiver are fine); no other faces."
-                withs = [w + "@bed" if w.startswith("patient") else w for w in withs]
+                withs = [w + "@bed" if w.startswith("patient") and w not in seated else w for w in withs]
                 frames.setdefault(name, (st + " Detail close-up shot in %s (image 1). %s %s Background softly blurred, sharp focus on "
                                          "the equipment and hands, clear and easy to understand for caregiver training." %
                                          (place, refs2, ins["prompt"]), sc["bg"], withs))
@@ -324,14 +344,16 @@ def plan(uid):
                 pose = ss.get("pose", {}).get(who, "")
                 if who.startswith("nurse") and "LIGHT BLUE" not in pose:   # 護理師常被畫成墨綠／湖水綠刷手服
                     pose += ", wearing LIGHT BLUE scrubs exactly like the reference (not teal, not green)"
-                lying = who.startswith("patient")
+                lying = who.startswith("patient") and who not in seated
                 pts = [w for w in cast if w.startswith("patient") and w != who]
-                other = (" If the patient is visible in the frame, it is %s (%s), lying in the hospital bed; never a young or foreign-looking person."
-                         % (ppl[pts[0]], LOOK.get(pts[0], "")) if pts else "")
+                if ss.get("manikin"):
+                    pose += ", a full-body adult CPR training manikin (beige plastic, doll face) is the only other figure, lying flat on its back nearby"
+                other = (" If the patient is visible in the frame, it is %s (%s), %s; never a young or foreign-looking person."
+                         % (ppl[pts[0]], LOOK.get(pts[0], ""), "sitting upright in a chair, NOT lying down, no bed" if pts[0] in seated else "lying in the hospital bed") if pts else "")
                 frames.setdefault(cu, (st + " Medium close-up of %s from image 2, %s, in %s (image 1), background softly blurred, "
                                        "%s, looking toward someone just off camera, mouth slightly open as if speaking.%s Nobody else in the frame except %s; no bystanders, no second patient, no other bed with a person." %
-                                       (ppl[who], pose, place, "lying in the hospital bed propped on a pillow" if lying else "upper body", other,
-                                        "this one person" + (" and the patient lying in the bed" if pts else "")),
+                                       (ppl[who], pose, place, "lying in the hospital bed propped on a pillow" if lying else ("sitting upright in a chair, fully dressed" if who in seated else "upper body"), other,
+                                        "this one person" + ((" and the seated patient" if pts[0] in seated else " and the patient lying in the bed") if pts else "")),
                                        sc["bg"], [who + "@bed" if lying and os.path.isfile(os.path.join(HERE, "data", "ai", who + "_bed.png")) else who]))
                 sh["frame"] = cu
                 sh["motion"] = ("%s talks naturally to someone off camera, lips moving as speaking, blinking, small head movements "
@@ -341,7 +363,7 @@ def plan(uid):
 
 
 def make_segment(work, sh, clip, out, voice):
-    """一個鏡頭：影片放大到 1280×720、長度配合語音、燒入字幕與稽核重點"""
+    """一個鏡頭：影片放大到 1280×720、長度配合語音、燒入字幕與評審重點"""
     vd = dur(voice) if os.path.isfile(voice) else max(2.2, len(sh["text"]) * 0.24 + 0.8)
     D = vd + 0.6
     cl = dur(clip) or 3.5
@@ -349,7 +371,7 @@ def make_segment(work, sh, clip, out, voice):
     open(os.path.join(work, "sub.txt"), "w", encoding="utf-8").write(sh["text"])
     open(os.path.join(work, "name.txt"), "w", encoding="utf-8").write(NAMES.get(sh["who"], ""))
     open(os.path.join(work, "point.txt"), "w", encoding="utf-8").write(
-        ("稽核重點 " + ("題號 " + "、".join(sh["items"]) + "｜" if sh["items"] else "｜") + sh["point"]) if sh["point"] else " ")
+        ("評審重點 " + ("題號 " + "、".join(sh["items"]) + "｜" if sh["items"] else "｜") + sh["point"]) if sh["point"] else " ")
     vf = ("[0:v]setpts=PTS*%.3f,scale=1280:720:flags=lanczos,fps=30,tpad=stop_mode=clone:stop_duration=%.2f,"
           "eq=saturation=1.04:contrast=1.03,"
           "drawtext=fontfile=font.ttf:textfile=sub.txt:fontsize=40:fontcolor=white:borderw=3:bordercolor=black@0.85:"
@@ -478,7 +500,7 @@ def main():
                      os.path.join(HERE, "assets", "voice", "u", sh["v"] + ".mp3"))
         segs.append(os.path.basename(out))
     last = shots[-1]["frame"]
-    title_card(work, os.path.join(work, last + ".png"), ["— 完 —", unit["story_title"], "接下來到「③ 測驗」檢查自己學會了沒有"],
+    title_card(work, os.path.join(work, last + ".png"), ["— 完 —", unit["story_title"], "接下來到「④ 實務示範」看官方示範，再做測驗"],
                os.path.join(work, "seg_999.mp4"), D=4.0)
     segs.append("seg_999.mp4")
     open(os.path.join(work, "list.txt"), "w", encoding="utf-8").write("".join("file '%s'\n" % s for s in segs))
@@ -493,7 +515,7 @@ def main():
             seen.add(sh["scene"])
             starts.append(round(t, 2))
         t += dur(os.path.join(work, "seg_%03d.mp4" % i))
-    json.dump({"unit": uid, "scenes": starts, "duration": round(dur(final), 2), "engine": "Qwen-Image-Edit + Wan2.2（寫實）＋參考影片特寫"},
+    json.dump({"unit": uid, "scenes": starts, "duration": round(dur(final), 2), "engine": "Qwen-Image-Edit + Wan2.2（寫實）"},
               open(os.path.join(HERE, "assets", "film", uid + ".json"), "w", encoding="utf-8"), ensure_ascii=False)
     print("完成：%s（%.1f 分鐘、%.1f MB）" % (final, dur(final) / 60, os.path.getsize(final) / 1e6))
 

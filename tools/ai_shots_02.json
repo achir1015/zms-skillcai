@@ -1,0 +1,126 @@
+{
+ "unit": "02",
+ "scenes": {
+  "s1": {
+   "wide": "At noon in a bright hospital day lounge with tables and armchairs, the elderly grandfather sits in an armchair at a table with a bowl of sweet rice balls in front of him, suddenly clutching his throat with both hands, face flushed red, eyes wide but conscious; his grandson stands beside him in alarm.",
+   "wide_motion": "the grandfather clutches his throat with both hands unable to speak, the grandson rushes to his side in panic, quick camera push-in",
+   "pose": {
+    "patient_m": "sitting in an armchair, both hands clutching his throat, face flushed, unable to speak",
+    "family_m": "standing beside the chair, alarmed, reaching toward his grandfather"
+   }
+  },
+  "s2": {
+   "wide": "In the hospital day lounge the female caregiver hurries to the grandfather who is clutching his throat in an armchair, while the male caregiver turns as if heading toward the sink; she holds up her hand to stop him.",
+   "wide_motion": "the female caregiver rushes in and kneels by the grandfather, raising one hand to stop the male caregiver, urgent camera push-in",
+   "pose": {
+    "cg_f": "urgent, raising one hand to stop someone, speaking firmly",
+    "cg_m": "half turned toward the sink, stopping in surprise",
+    "patient_m": "sitting, clutching his throat, distressed"
+   }
+  },
+  "s3": {
+   "wide": "In the hospital day lounge the female caregiver stands behind the grandfather and wraps both arms around his upper abdomen from behind, helping him move from an armchair to a plain chair without armrests next to it; the grandson holds the plain chair steady.",
+   "wide_motion": "the caregiver hugs the grandfather from behind and carefully shifts him onto the armless chair, the grandson steadies the chair, camera push-in",
+   "pose": {
+    "cg_f": "standing behind the patient, arms wrapped around him, determined",
+    "patient_m": "being supported from behind, hands at his throat",
+    "family_m": "holding the back of an armless chair steady"
+   },
+   "fix": {
+    "prompt": "Edit image 1. Keep the room, lighting and camera angle. Keep only these people: the female caregiver in an orange vest and navy apron, the elderly man in striped pajamas being moved between chairs, and the young man in a dark green jacket. Remove every other person completely (especially any extra elderly man or woman, anyone else in pajamas, any extra woman) and fill in the background naturally. There is exactly one elderly man in pajamas, and he is sitting.",
+    "refs": []
+   },
+   "retake": 1
+  },
+  "s4": {
+   "wide": "In the hospital day lounge the grandfather sits sideways on a plain armless chair; the female caregiver kneels on one knee behind him, reaching around to find the spot on his upper abdomen between the lower tip of the breastbone and the navel.",
+   "wide_motion": "the caregiver kneels behind him and locates the spot on his abdomen with her fingers, steady camera push-in",
+   "pose": {
+    "cg_f": "kneeling on one knee behind the patient, focused, locating landmarks",
+    "patient_m": "sitting on an armless chair, hands at throat"
+   },
+   "inserts": {
+    "1": {
+     "prompt": "Close-up from the side of a caregiver's fist placed on an elderly man's upper abdomen over his shirt, thumb side against the belly just above the navel and well below the breastbone, her other hand about to wrap over the fist. Image 2 is the elderly man; only his torso and her hands are visible, no faces.",
+     "with": [
+      "patient_m"
+     ],
+     "motion": "the second hand wraps over the fist, slow push-in"
+    }
+   }
+  },
+  "s5": {
+   "wide": "In the bright hospital day lounge, side view: the elderly grandfather in blue-and-white striped pajamas and glasses sits on a plain wooden chair without armrests, leaning slightly forward; the female caregiver in an orange vest and navy apron kneels on one knee directly behind him, her chest against his back and her chin on his shoulder, both arms wrapped around his upper belly with her hands clasped in a fist, doing abdominal thrusts. No bed anywhere. Only these two people.",
+   "wide_motion": "the caregiver performs strong quick inward and upward abdominal thrusts, the grandfather leans forward slightly with each thrust, steady camera",
+   "pose": {
+    "cg_f": "chin on the patient's shoulder, chest to his back, straining with effort",
+    "patient_m": "leaning slightly forward, mouth open, struggling"
+   },
+   "retake": 3,
+   "inserts": {
+    "0": {
+     "svg": "u02_heimlich"
+    },
+    "2": {
+     "svg": "u02_heimlich"
+    }
+   }
+  },
+  "s6": {
+   "wide": "In the hospital day lounge the grandfather, seated on an armless chair with the female caregiver behind him, coughs forward with relief as a small piece of food shoots out of his mouth; the grandson watches with joy.",
+   "wide_motion": "after a final thrust the grandfather coughs forward and breathes deeply, the grandson's face fills with relief, camera push-in",
+   "pose": {
+    "cg_f": "behind the patient, relieved, loosening her grip",
+    "patient_m": "coughing, then breathing deeply, relieved",
+    "family_m": "relieved, hands over his chest"
+   },
+   "inserts": {
+    "0": {
+     "frame": "s6_patient_m",
+     "motion": "the elderly man leans forward and coughs, then breathes deeply with relief, slow camera push-in"
+    },
+    "1": {
+     "frame": "s6_patient_m",
+     "motion": "the elderly man coughs out and then breathes deeply, relieved, slow camera push-in"
+    }
+   }
+  },
+  "s7": {
+   "wide": "In the hospital day lounge the female caregiver hugs the grandfather from behind and carefully moves him back into his cushioned armchair, then crouches beside him patting his hand to comfort him.",
+   "wide_motion": "the caregiver lowers him gently into the armchair, then crouches and pats his hand, warm soft light, slow camera push-in",
+   "pose": {
+    "cg_f": "crouching beside the armchair, holding the patient's hand, comforting",
+    "patient_m": "sitting back in the armchair, tired, grateful, breathing calmly"
+   },
+   "fix": {
+    "prompt": "Edit image 1. Keep the room, lighting and camera angle. Keep only these people: the female caregiver in an orange vest and the elderly man in striped pajamas sitting in the armchair. Remove every other person completely (especially any extra elderly man or woman, anyone else in pajamas, any extra woman) and fill in the background naturally. There is exactly one elderly man in pajamas, and he is sitting.",
+    "refs": []
+   },
+   "retake": 1
+  },
+  "s8": {
+   "wide": "In the hospital day lounge the female caregiver explains to the grandson at a table, pointing at a small plate of sticky rice balls cut into small pieces; the grandson nods attentively.",
+   "wide_motion": "the caregiver points to the cut pieces and explains, the grandson nods, slow camera push-in",
+   "pose": {
+    "cg_f": "explaining, pointing at a plate of cut rice balls",
+    "family_m": "nodding attentively, serious"
+   }
+  },
+  "s9": {
+   "wide": "In a hospital training room the male caregiver practices abdominal thrusts on a beige plastic choking-rescue training torso manikin seated on a chair, while the female caregiver stands beside him coaching.",
+   "wide_motion": "the male caregiver wraps his arms around the training manikin and thrusts, the female caregiver points to a spot on the manikin and corrects him, camera push-in",
+   "pose": {
+    "cg_m": "hugging a plastic training manikin from behind, frustrated",
+    "cg_f": "pointing at the manikin's abdomen, coaching"
+   }
+  },
+  "s10": {
+   "wide": "In a hospital training room the male caregiver stands behind a beige plastic choking-rescue training torso manikin on a chair, smiling with success, while the female caregiver gives a thumbs-up.",
+   "wide_motion": "the male caregiver steps back smiling and counts steps on his fingers, the female caregiver gives a thumbs-up, slow camera push-in",
+   "pose": {
+    "cg_m": "counting steps on his fingers, confident",
+    "cg_f": "smiling, giving a thumbs-up"
+   }
+  }
+ }
+}

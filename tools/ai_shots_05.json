@@ -1,0 +1,131 @@
+{
+ "unit": "05",
+ "scenes": {
+  "s1": {
+   "wide": "In a bright hospital ward the grandmother lies in bed under a light blue blanket, her hair slightly messy and oily, her left arm resting limply on a pillow; the female caregiver stands at the bedside talking with her kindly.",
+   "wide_motion": "the grandmother touches her hair self-consciously with her right hand, the caregiver smiles and explains gently, slow camera push-in",
+   "pose": {
+    "cg_f": "standing by the bed, kind smile, explaining",
+    "patient_f": "lying in bed, hair a little messy, touching her hair with her right hand, embarrassed"
+   }
+  },
+  "s2": {
+   "wide": "In a clean hospital utility room the female caregiver in a waterproof apron rolls a large bath towel and a sheet of plastic into a tube on a table, plastic on the outside; the male caregiver arranges a hair dryer, a clean hospital gown, a water scoop, towels and a comb on a tray, beside a bucket with an inflatable bed shampoo basin.",
+   "wide_motion": "the female caregiver rolls the towel and plastic into a tube, the male caregiver sets items on the tray, slow camera push-in",
+   "pose": {
+    "cg_f": "wearing an apron, rolling a towel and plastic sheet into a tube",
+    "cg_m": "placing a hair dryer and comb on a tray"
+   }
+  },
+  "s3": {
+   "wide": "At a hospital utility sink the female caregiver fills a plastic bucket with cold water first and then adds hot water, testing the water temperature on the inside of her wrist; the male caregiver watches beside her.",
+   "wide_motion": "the female caregiver adds hot water to the bucket and dips her inner wrist to test it, the male caregiver nods in understanding, slow camera push-in",
+   "pose": {
+    "cg_f": "testing water on her inner wrist, explaining",
+    "cg_m": "watching, realizing, nodding"
+   }
+  },
+  "s4": {
+   "wide": "In the hospital ward with the privacy curtain drawn and the bed rail lowered, the female caregiver gently lifts the grandmother's head and spreads a large towel with plastic underneath across the top of the bed; a pillow supports her weak left arm.",
+   "wide_motion": "the caregiver lifts the grandmother's head gently and slides the towel under it, then tucks the pillow under her left arm, slow camera push-in",
+   "pose": {
+    "cg_f": "leaning over the bed, gently lifting the patient's head",
+    "patient_f": "lying flat in bed, cooperating, left arm on a pillow"
+   }
+  },
+  "s5": {
+   "wide": "In the hospital ward the grandmother lies on her back with her head resting in an inflatable bed shampoo basin at the top edge of the bed, a towel around her collar; the basin's drain hose hangs over the bed edge into a bucket on the floor; the female caregiver adjusts her head while the male caregiver places the bucket.",
+   "wide_motion": "the female caregiver adjusts the grandmother's head in the basin, the male caregiver positions the bucket under the drain hose, slow camera push-in",
+   "pose": {
+    "cg_f": "adjusting the patient's head in a shampoo basin, caring",
+    "patient_f": "lying with her head in a shampoo basin, towel around her neck",
+    "cg_m": "crouching to place a bucket under the drain hose, explaining"
+   },
+   "inserts": {
+    "2": {
+     "prompt": "Close-up of the end of an inflatable bed shampoo basin at the edge of a hospital bed with a towel rolled underneath to raise it, its drain hose hanging over the bed edge down into a plastic bucket on the floor. No faces.",
+     "motion": "a little water trickles down the hose into the bucket, slow push-in"
+    }
+   }
+  },
+  "s6": {
+   "wide": "In the hospital ward the female caregiver gently pours warm water from a plastic scoop over the grandmother's hair as she lies with her head in an inflatable shampoo basin, a towel around her neck.",
+   "wide_motion": "the caregiver pours warm water slowly from the crown toward the ends of the hair, the grandmother closes her eyes and smiles, slow camera push-in",
+   "pose": {
+    "cg_f": "pouring water from a scoop, asking gently",
+    "patient_f": "lying with her head in a shampoo basin, eyes closed, comfortable"
+   }
+  },
+  "s7": {
+   "wide": "In the hospital ward the female caregiver massages shampoo lather into the grandmother's hair with her fingertips as she lies with her head in an inflatable shampoo basin, turning her head slightly to one side.",
+   "wide_motion": "the caregiver gently massages the scalp with her fingertips, the grandmother relaxes, slow camera push-in",
+   "pose": {
+    "cg_f": "massaging the patient's scalp with fingertips, attentive",
+    "patient_f": "lying with eyes closed, relaxed, foamy hair"
+   }
+  },
+  "s8": {
+   "wide": "In the hospital ward the female caregiver rinses the grandmother's hair with a scoop of water, one hand pressing her outer ear closed and shielding her hairline from the water, as she lies in an inflatable shampoo basin.",
+   "wide_motion": "the caregiver presses the outer ear and rinses carefully, then wipes a bit of foam from her forehead with a towel, slow camera push-in",
+   "pose": {
+    "cg_f": "rinsing while shielding the patient's ear, careful",
+    "patient_f": "lying with eyes closed, calm"
+   }
+  },
+  "s9": {
+   "wide": "In the hospital ward the female caregiver checks the grandmother's rinsed hair strand by strand at the shampoo basin, while the male caregiver beside her guides overflowing water down the drain hose.",
+   "wide_motion": "the female caregiver lifts strands of hair to check for remaining foam, the male caregiver guides the water to the bucket, slow camera push-in",
+   "pose": {
+    "cg_f": "checking hair strand by strand, focused, explaining",
+    "cg_m": "nodding, serious, remembering"
+   }
+  },
+  "s10": {
+   "wide": "In the hospital ward the grandmother lies in bed with a towel around her shoulders; the female caregiver holds a hair dryer pointed at her own hand to test the warm air before drying the grandmother's hair from a distance.",
+   "wide_motion": "the caregiver tests the dryer on her palm, then dries the hair from a distance while combing gently, slow camera push-in",
+   "pose": {
+    "cg_f": "holding a hair dryer, testing on her palm, caring",
+    "patient_f": "lying in bed, hair damp, smiling"
+   }
+  },
+  "s11": {
+   "wide": "In the hospital ward with the curtain drawn, the grandmother lies in bed under a blanket that covers her body; the female caregiver helps her slip her right arm out of the sleeve of her hospital top while the grandmother holds the left bed rail with her right hand, her chest kept covered by the blanket.",
+   "wide_motion": "the caregiver gently slides the right sleeve off while keeping the blanket over her, the grandmother grips the rail, slow camera push-in",
+   "pose": {
+    "cg_f": "helping change clothes, gentle, reassuring",
+    "patient_f": "lying in bed covered by a blanket, holding the bed rail with her right hand"
+   }
+  },
+  "s12": {
+   "wide": "In the hospital ward the female caregiver guides a clean hospital top sleeve onto the grandmother's weak left arm, which rests on her abdomen, while the grandmother lies under the blanket; the male caregiver stands at the foot of the bed.",
+   "wide_motion": "the caregiver threads the left sleeve onto her arm, then rolls her gently and pulls the top through, buttons it and covers her, slow camera push-in",
+   "pose": {
+    "cg_f": "dressing the patient's weak arm first, gentle",
+    "patient_f": "lying in bed, left arm on her abdomen, calm",
+    "cg_m": "standing at the foot of the bed, reciting a rule, confident"
+   }
+  },
+  "s13": {
+   "wide": "In the hospital ward with the curtain open, the female caregiver puts used towels in a laundry hamper while the male caregiver mops the wet floor dry beside the bed.",
+   "wide_motion": "the female caregiver drops towels in the hamper, the male caregiver mops the floor, slow camera push-in",
+   "pose": {
+    "cg_f": "carrying towels, pointing at the wet floor",
+    "cg_m": "mopping the floor, satisfied"
+   },
+   "inserts": {
+    "0": {
+     "frame": "s13_cg_f",
+     "motion": "the caregiver gathers towels and tidies up, slow camera push-in"
+    }
+   }
+  },
+  "s14": {
+   "wide": "The next day in the bright hospital ward the grandmother sits up in bed with clean, neatly combed, shiny grey hair in a low bun and a fresh hospital gown; her granddaughter has just walked in and leans toward her delightedly.",
+   "wide_motion": "the granddaughter walks in and leans close admiring the hair, the grandmother laughs happily, slow camera push-in, warm daylight",
+   "pose": {
+    "patient_f": "sitting up in bed, neatly combed hair, proud smile",
+    "family_f": "leaning toward her grandmother, delighted"
+   }
+  }
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "unit": "06",
+ "note": "私密照護：畫面一律只拍蓋好被單／浴巾的全身與器材，不拍會陰部位；特寫只拍用物、尿袋。",
+ "scenes": {
+  "s1": {
+   "wide": "In a bright hospital ward the grandmother lies in bed fully covered by a light blue blanket up to her chest; the female caregiver stands at the bedside introducing herself politely, and the male caregiver stands behind her.",
+   "wide_motion": "the female caregiver bows slightly and explains, the grandmother nods, slow camera push-in",
+   "pose": {
+    "cg_f": "standing by the bed, polite, introducing herself",
+    "patient_f": "lying in bed under a blanket, nodding",
+    "cg_m": "standing behind, attentive"
+   }
+  },
+  "s2": {
+   "wide": "At a hospital hand-washing sink the female caregiver takes off her wristwatch and ring and puts them aside, then washes her hands with soap; the male caregiver stands beside her.",
+   "wide_motion": "the caregiver removes her watch, lathers her hands with soap and scrubs carefully, the male caregiver nods, slow camera push-in",
+   "pose": {
+    "cg_f": "removing her watch, explaining",
+    "cg_m": "listening, explaining a reason"
+   }
+  },
+  "s3": {
+   "wide": "In a clean hospital utility room the female caregiver checks the expiry dates on packets of long cotton swabs, small cotton swabs, a bottle of povidone-iodine and a bottle of normal saline on a tray, next to a plastic peri-wash bottle; the male caregiver watches.",
+   "wide_motion": "the caregiver picks up each package and reads the date, then fills the peri-wash bottle with water and tests a drop on her inner wrist, slow camera push-in",
+   "pose": {
+    "cg_f": "reading the expiry date on a package, careful",
+    "cg_m": "watching, learning"
+   },
+   "inserts": {
+    "0": {"prompt": "Top-down close-up of a stainless steel tray with sealed packets of long cotton-tipped swabs, small cotton swabs, a small brown bottle of povidone-iodine, a bottle of normal saline, a plastic peri-wash squeeze bottle, disposable gloves and roll of medical tape. Only hands visible, no faces.", "motion": "a hand picks up a swab packet to read the date, slow push-in"}
+   }
+  },
+  "s4": {
+   "wide": "In the hospital ward with the beige privacy curtain drawn, the grandmother lies on her side facing the female caregiver, fully covered by a large bath towel and blanket; the caregiver spreads a draw sheet on the bed behind her.",
+   "wide_motion": "the caregiver draws the curtain, helps the grandmother turn on her side and smooths a draw sheet under her, the blanket stays covering her, slow camera push-in",
+   "pose": {
+    "cg_f": "helping the patient turn, smoothing a sheet, gentle",
+    "patient_f": "lying on her side, covered with a towel and blanket, cooperative"
+   }
+  },
+  "s5": {
+   "wide": "In the hospital ward with the curtain drawn, the head of the bed is raised slightly and the grandmother lies on her back fully covered by a large bath towel and blanket, knees slightly bent under the cover; the female caregiver stands at the bedside asking if she is comfortable, a bedpan in her hands.",
+   "wide_motion": "the caregiver adjusts the bed head and checks on the grandmother, who nods, the covers stay in place, slow camera push-in",
+   "pose": {
+    "cg_f": "standing by the bed, caring, asking",
+    "patient_f": "lying fully covered, comfortable, answering"
+   }
+  },
+  "s6": {
+   "wide": "In the hospital ward with the curtain drawn, the female caregiver wearing disposable gloves stands at the side of the bed holding a peri-wash squeeze bottle; the grandmother lies fully covered by a bath towel and blanket from the waist down and chest up; the male caregiver stands at the foot watching. Nothing intimate is visible.",
+   "wide_motion": "the caregiver tests the water on the inside of the grandmother's covered thigh area through the towel edge and talks to her, slow camera push-in",
+   "pose": {
+    "cg_f": "wearing gloves, holding a squeeze bottle, explaining calmly",
+    "patient_f": "lying covered by blanket, calm",
+    "cg_m": "standing at the foot of the bed, observing"
+   }
+  },
+  "s7": {
+   "wide": "In the hospital ward with the curtain drawn, the female caregiver opens a new packet of cotton swabs at the bedside while the grandmother lies fully covered by a bath towel and blanket, looking relaxed.",
+   "wide_motion": "the caregiver opens the swab packet holding only the ends, speaks softly to the grandmother, slow camera push-in",
+   "pose": {
+    "cg_f": "opening a swab packet, reassuring",
+    "patient_f": "lying fully covered, relaxed"
+   }
+  },
+  "s8": {
+   "wide": "In the hospital ward with the curtain drawn, the female caregiver in gloves sits at the bedside checking a urine drainage bag hanging on the bed frame below mattress level; the grandmother lies fully covered; the male caregiver stands beside, asking.",
+   "wide_motion": "the caregiver lifts the urine bag slightly to check the urine, then explains to the male caregiver, slow camera push-in",
+   "pose": {
+    "cg_f": "wearing gloves, checking a urine bag, explaining",
+    "patient_f": "lying covered, calm",
+    "cg_m": "asking a question, attentive"
+   },
+   "inserts": {
+    "0": {"prompt": "Close-up of a urine drainage bag hanging on the frame of a hospital bed below the mattress, containing a small amount of yellow urine, its clear catheter tube running up under a blanket; the bag's drain outlet is clamped closed. No faces, no body.", "motion": "the bag sways very slightly, slow push-in"}
+   }
+  },
+  "s9": {
+   "wide": "In the hospital ward with the curtain drawn, the female caregiver tears strips of white medical tape at the bedside while the grandmother lies fully covered by the blanket; a catheter tube runs from under the blanket to a urine bag hanging below the bed.",
+   "wide_motion": "the caregiver tears tape strips and makes sure the tube is not kinked, then hooks the urine bag lower on the frame, slow camera push-in",
+   "pose": {
+    "cg_f": "tearing medical tape, careful, explaining",
+    "patient_f": "lying fully covered, calm"
+   }
+  },
+  "s10": {
+   "wide": "In the hospital ward the female caregiver tucks the blanket around the grandmother, who lies comfortably in bed, while the female nurse stands beside them writing on a clipboard.",
+   "wide_motion": "the caregiver reports to the nurse, the nurse writes on her clipboard and nods, the caregiver smooths the blanket, slow camera push-in",
+   "pose": {
+    "cg_f": "tucking the blanket, reporting",
+    "patient_f": "lying in bed under a blanket, resting",
+    "nurse_f": "writing on a clipboard, nodding"
+   }
+  },
+  "s11": {
+   "wide": "In a clean hospital utility room the female caregiver rinses a stainless steel bedpan at a sink and puts the peri-wash bottle back on a shelf; the male caregiver washes his hands at the next sink.",
+   "wide_motion": "the female caregiver rinses and puts away supplies, the male caregiver scrubs his hands, slow camera push-in",
+   "pose": {
+    "cg_f": "putting supplies away, explaining",
+    "cg_m": "washing hands, nodding"
+   }
+  },
+  "s12": {
+   "wide": "In a bright hospital ward with the curtain drawn, the elderly grandfather lies in bed fully covered by a large bath towel and blanket, a pillow placed along his left leg under the cover; the male caregiver stands at the bedside adjusting the pillow.",
+   "wide_motion": "the caregiver adjusts the pillow under the cover and checks on the grandfather, who nods, slow camera push-in",
+   "pose": {
+    "cg_m": "adjusting a pillow, gentle, explaining",
+    "patient_m": "lying covered in bed, relaxed, nodding"
+   }
+  },
+  "s13": {
+   "wide": "In the hospital ward with the curtain drawn, the male caregiver wearing disposable gloves stands at the bedside wetting a cotton swab with a peri-wash bottle over a tray; the grandfather lies fully covered by a bath towel and blanket; the female caregiver stands at the foot of the bed watching. Nothing intimate is visible.",
+   "wide_motion": "the male caregiver wets the swab and talks to the grandfather before continuing, the female caregiver nods, slow camera push-in",
+   "pose": {
+    "cg_m": "wearing gloves, holding a cotton swab, explaining",
+    "patient_m": "lying fully covered, calm",
+    "cg_f": "standing at the foot of the bed, coaching"
+   }
+  },
+  "s14": {
+   "wide": "In the hospital ward with the curtain drawn, the male caregiver in gloves holds a soapy washcloth and a peri-wash bottle at the bedside while the grandfather lies fully covered by a bath towel and blanket, answering him.",
+   "wide_motion": "the caregiver asks about the water temperature, the grandfather nods, slow camera push-in",
+   "pose": {
+    "cg_m": "wearing gloves, holding a washcloth, asking",
+    "patient_m": "lying fully covered, answering"
+   }
+  },
+  "s15": {
+   "wide": "In the hospital ward the male caregiver holds a strip of white medical tape at the bedside while the grandfather lies comfortably covered in bed; the female caregiver stands beside explaining with a hand gesture.",
+   "wide_motion": "the male caregiver tears tape and finishes, then tucks the blanket, the female caregiver explains, slow camera push-in",
+   "pose": {
+    "cg_m": "holding medical tape, gentle",
+    "patient_m": "lying covered in bed, relaxed",
+    "cg_f": "explaining with a hand gesture"
+   }
+  }
+ }
+}

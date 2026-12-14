@@ -206,7 +206,7 @@
       const list = h('div', { class: 'scene-list' }, h('b', {}, '🎬 分鏡（' + u.scenes.length + '）'),
         u.scenes.map((s, k) => h('button', { 'data-i': k, onclick: () => this.player.goScene(k, true) },
           h('span', { class: 'n' }, k + 1), h('span', {}, s.title))));
-      const cap = h('div', { class: 'anime-cap muted small' }, '故事影片：寫實畫面依人物設定照演出，重點位置穿插參考教學影片的真實特寫，配上真人語音。');
+      const cap = h('div', { class: 'anime-cap muted small' }, '故事影片：AI 寫實畫面依人物設定照演出，重點動作有特寫與教學圖，配上真人語音。');
       const bar = h('div', { class: 'anime-bar' },
         h('button', { title: '全螢幕', onclick: () => this.fullscreen(stage) }, '⛶ 全螢幕'),
         h('span', { class: 'grow' }),
@@ -225,7 +225,7 @@
         if (!seen.has(k)) { seen.add(k); S.event(this.sid, this.L.id, 'demo', '看故事影片分鏡 ' + (k + 1) + '：' + (s ? s.title : '')); }
         this.saveDraft();
       });
-      video.addEventListener('ended', () => { S.event(this.sid, this.L.id, 'demo', '看完整部故事影片'); global.UI.toast('影片看完了！接下來可以到「④ 測驗」', 'ok'); });
+      video.addEventListener('ended', () => { S.event(this.sid, this.L.id, 'demo', '看完整部故事影片'); global.UI.toast('影片看完了！接下來看「④ 實務示範」，再做「⑤ 測驗」', 'ok'); });
       this.player = {
         get scene() { return Math.max(0, cur); }, ready: Promise.resolve(),
         play() { video.play().catch(() => 0); }, pause() { video.pause(); }, toggle() { if (video.paused) video.play(); else video.pause(); },
@@ -285,7 +285,7 @@
           if (!seen.has(k)) { seen.add(k); S.event(this.sid, this.L.id, 'demo', '看分鏡 ' + (k + 1) + '：' + s.title); }
           this.saveDraft();
         },
-        onEnd: () => { S.event(this.sid, this.L.id, 'demo', '看完整部故事影片'); global.UI.toast('影片看完了！接下來可以到「④ 測驗」', 'ok'); },
+        onEnd: () => { S.event(this.sid, this.L.id, 'demo', '看完整部故事影片'); global.UI.toast('影片看完了！接下來看「④ 實務示範」，再做「⑤ 測驗」', 'ok'); },
       });
       this.onKey = (e) => {
         if (e.target.closest('input,select,textarea')) return;

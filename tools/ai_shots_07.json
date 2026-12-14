@@ -1,0 +1,141 @@
+{
+ "unit": "07",
+ "scenes": {
+  "s1": {
+   "wide": "On a sunny morning in a bright hospital ward the elderly grandfather lies in bed looking longingly out of the window at the sunshine; the male caregiver stands at the bedside smiling, and the grandson stands on the other side.",
+   "wide_motion": "the grandfather points toward the sunny window, the caregiver smiles and explains, the grandson smiles, slow camera push-in, warm sunlight",
+   "pose": {
+    "cg_m": "standing by the bed, cheerful, explaining",
+    "patient_m": "lying in bed, looking toward the window, hopeful",
+    "family_m": "standing by the bed, smiling"
+   }
+  },
+  "s2": {
+   "wide": "In a bright hospital corridor the male caregiver crouches beside a standard hospital wheelchair checking its footrests, wheels and brakes, while the female caregiver stands beside him with a checklist.",
+   "wide_motion": "the caregiver folds the footrests up and down, squeezes the brake levers and pushes the wheelchair a short distance, the female caregiver ticks the checklist, slow camera push-in",
+   "pose": {
+    "cg_m": "crouching by a wheelchair, checking the brakes",
+    "cg_f": "holding a checklist, approving"
+   }
+  },
+  "s3": {
+   "wide": "In the hospital ward the male caregiver parks a wheelchair parallel to the right side of the bed, pulls up both brake levers and folds up the footrests; the female caregiver watches beside him. The bed is empty in this shot.",
+   "wide_motion": "the caregiver locks both brakes and flips up the footrests, the female caregiver points at the footrests and explains, slow camera push-in",
+   "pose": {
+    "cg_m": "locking the wheelchair brakes, careful",
+    "cg_f": "pointing at the footrests, serious"
+   }
+  },
+  "s4": {
+   "wide": "In the hospital ward the blanket is folded at the foot of the bed; the male caregiver leans over the grandfather lying in bed, one hand under his shoulders and one under his back, moving his upper body toward the near side of the bed; the grandfather's right hand holds his left hand on his abdomen.",
+   "wide_motion": "the caregiver slides the grandfather's upper body toward him, then his hips and legs, using good body mechanics, slow camera push-in",
+   "pose": {
+    "cg_m": "leaning over the bed, supporting the patient's shoulders, steady",
+    "patient_m": "lying in bed, right hand holding left hand on his abdomen, cooperating"
+   }
+  },
+  "s5": {
+   "wide": "In the hospital ward the grandfather sits on the edge of the bed with his legs hanging down; the male caregiver sits facing him at the bedside, one knee placed between the grandfather's knees to prevent sliding, hands steadying his shoulders.",
+   "wide_motion": "the caregiver helps the grandfather swing his legs down and sit up, then steadies him face to face, slow camera push-in",
+   "pose": {
+    "cg_m": "facing the patient, steadying his shoulders, attentive, the elderly GRANDFATHER with glasses in striped pajamas sits on the bed edge in front of him (not a woman)",
+    "patient_m": "sitting on the edge of the bed, legs hanging, a little unsteady"
+   },
+   "retakes": {
+    "cg_m": 1
+   }
+  },
+  "s6": {
+   "wide": "In the hospital ward the grandfather sits on the edge of the bed; the male caregiver stands close in front of him checking the pulse at his wrist while looking at his face; the female caregiver stands nearby observing.",
+   "wide_motion": "the caregiver checks the pulse and watches the grandfather's face and breathing, the female caregiver nods, slow camera push-in",
+   "pose": {
+    "cg_m": "checking the patient's wrist pulse, observing his face",
+    "patient_m": "sitting on the edge of the bed, calm",
+    "cg_f": "observing, explaining"
+   }
+  },
+  "s7": {
+   "wide": "In the hospital ward the grandfather sits on the edge of the bed with his fingers interlocked around the back of the male caregiver's neck; the caregiver stands in a lunge stance in front of him, one knee between the grandfather's knees, gripping the waistband of his trousers with both hands; a locked wheelchair waits beside the bed.",
+   "wide_motion": "the caregiver bends into a lunge, the grandfather clasps his hands behind the caregiver's neck, the caregiver grips the waistband, steady camera",
+   "pose": {
+    "cg_m": "in a lunge stance, gripping the patient's waistband, focused",
+    "patient_m": "sitting, hands clasped behind the caregiver's neck"
+   }
+  },
+  "s8": {
+   "wide": "In the hospital ward the male caregiver pivots the grandfather from the bed edge into the locked wheelchair beside it, leaning back and lifting with his legs; the female caregiver watches closely.",
+   "wide_motion": "the caregiver counts, leans back, lifts and pivots smoothly, gently lowering the grandfather into the wheelchair, steady camera",
+   "pose": {
+    "cg_m": "pivoting the patient, using his legs, steady",
+    "patient_m": "sitting down in the wheelchair, holding on",
+    "cg_f": "watching, approving"
+   },
+   "inserts": {
+    "1": {
+     "frame": "s8_cg_m",
+     "motion": "the caregiver leans back and lifts with his legs, pivoting the elderly man gently, slow camera push-in"
+    }
+   }
+  },
+  "s9": {
+   "wide": "In the hospital ward the grandfather sits in the wheelchair with his feet on the footrests and a small pillow on his lap; the male caregiver crouches beside him guiding his weak left arm into the sleeve of a jacket first.",
+   "wide_motion": "the caregiver threads the left sleeve, then the right, zips the jacket and places socks on, slow camera push-in",
+   "pose": {
+    "cg_m": "crouching, putting a jacket on the patient, gentle",
+    "patient_m": "sitting in a wheelchair, cooperating, smiling"
+   }
+  },
+  "s10": {
+   "wide": "In a sunny hospital garden path the male caregiver slowly pushes the grandfather in a wheelchair, wearing a jacket with a blanket on his lap; the grandson walks beside them; flowers bloom along the path.",
+   "wide_motion": "the caregiver pushes the wheelchair slowly along the path, the grandfather points at the flowers and smiles, the grandson walks alongside, tracking shot, warm sunlight",
+   "pose": {
+    "cg_m": "pushing the wheelchair, pointing at flowers, cheerful",
+    "patient_m": "sitting in a wheelchair, enjoying the sun, smiling",
+    "family_m": "walking beside, happy"
+   }
+  },
+  "s11": {
+   "wide": "Back in the hospital ward the wheelchair is parked beside the bed with brakes locked; the male caregiver crouches to lower the grandfather's feet to the floor and folds up the footrests, then helps take off the jacket; the grandson watches.",
+   "wide_motion": "the caregiver locks the brakes, lowers the feet, folds the footrests and removes the right sleeve first, the grandson nods, slow camera push-in",
+   "pose": {
+    "cg_m": "removing the jacket, explaining",
+    "patient_m": "sitting in the wheelchair, relaxed",
+    "family_m": "nodding, repeating a rule"
+   }
+  },
+  "s12": {
+   "wide": "In the hospital ward the male caregiver in a lunge stance pivots the grandfather from the wheelchair back to sitting on the edge of the bed, the grandfather's hands clasped behind the caregiver's neck.",
+   "wide_motion": "the caregiver lifts and pivots smoothly, seating the grandfather on the bed edge, then checks his pulse, steady camera",
+   "pose": {
+    "cg_m": "transferring the patient, steady, then checking his pulse",
+    "patient_m": "sitting on the bed edge, calm"
+   }
+  },
+  "s13": {
+   "wide": "In the hospital ward the grandfather lies back in bed covered by a blanket, the bed rail raised; the male caregiver tucks the blanket in and the wheelchair is folded and parked against the wall.",
+   "wide_motion": "the caregiver eases him down, lifts his legs onto the bed, covers him and raises the bed rail, slow camera push-in",
+   "pose": {
+    "cg_m": "tucking the blanket, caring",
+    "patient_m": "lying in bed under a blanket, content"
+   },
+   "inserts": {
+    "1": {
+     "frame": "s13_cg_m",
+     "motion": "the caregiver gently eases the elderly man down onto the bed, slow camera push-in"
+    },
+    "2": {
+     "frame": "s13_cg_m",
+     "motion": "the caregiver covers the elderly man with the blanket and raises the bed rail, slow camera push-in"
+    }
+   }
+  },
+  "s14": {
+   "wide": "At the bright hospital nurses' station the female caregiver and the male caregiver review a transfer checklist together at the counter.",
+   "wide_motion": "the female caregiver explains with a raised finger, the male caregiver nods and points at the checklist, slow camera push-in",
+   "pose": {
+    "cg_f": "explaining, raising one finger, serious",
+    "cg_m": "nodding, confident"
+   }
+  }
+ }
+}

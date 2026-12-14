@@ -1,0 +1,156 @@
+{
+ "unit": "03",
+ "scenes": {
+  "s1": {
+   "wide": "Early morning before sunrise in a dim hospital ward: the male caregiver has just opened the door on his round and stops short, staring at a full-body adult CPR training manikin (beige plastic body and doll face, wearing a white hospital gown) lying motionless on its back in the hospital bed. The manikin is clearly a plastic training doll, not a real person.",
+   "wide_motion": "the caregiver steps in, freezes and stares at the motionless manikin, then moves quickly toward the bed, tense slow camera push-in",
+   "pose": {
+    "cg_m": "alarmed, serious, focused, about to act"
+   },
+   "manikin": true,
+   "fix": {
+    "prompt": "Edit image 1. Keep the room, lighting, camera angle, and every caregiver exactly the same. The figure lying down is NOT a real person: replace it with a full-body adult CPR training manikin — smooth beige plastic body, bald molded plastic doll head with a simple painted face, closed plastic mouth, no hair, no real skin, lying flat on its back in the same place and pose, wearing a plain white gown. Keep the caregivers' hands where they are.",
+    "refs": []
+   }
+  },
+  "s2": {
+   "wide": "In the dim hospital ward the male caregiver leans over the hospital bed, firmly tapping both shoulders of a full-body adult CPR training manikin (beige plastic body and doll face, wearing a white hospital gown) lying on its back, calling out loudly while looking at its chest. The manikin is clearly a plastic training doll, not a real person.",
+   "wide_motion": "the caregiver taps both of its shoulders firmly and calls out, watching its chest, it does not respond, tense camera push-in",
+   "pose": {
+    "cg_m": "leaning over the bed, both hands on the patient's shoulders, calling out loudly"
+   },
+   "manikin": true,
+   "fix": {
+    "prompt": "Edit image 1. Keep the room, lighting, camera angle, and every caregiver exactly the same. The figure lying down is NOT a real person: replace it with a full-body adult CPR training manikin — smooth beige plastic body, bald molded plastic doll head with a simple painted face, closed plastic mouth, no hair, no real skin, lying flat on its back in the same place and pose, wearing a plain white gown. Keep the caregivers' hands where they are.",
+    "refs": []
+   }
+  },
+  "s3": {
+   "wide": "In a hospital corridor at dawn the male caregiver calls out urgently from a ward doorway; the female caregiver hurries toward him and the female nurse turns to fetch a wall-mounted AED cabinet.",
+   "wide_motion": "the caregiver waves and shouts, the female caregiver runs toward him, the nurse pulls the AED from its cabinet, urgent handheld camera",
+   "pose": {
+    "cg_m": "at a doorway, shouting for help, urgent",
+    "cg_f": "hurrying, pressing an emergency call button",
+    "nurse_f": "holding a yellow AED unit, hurrying"
+   }
+  },
+  "s4": {
+   "wide": "In the dim hospital ward the male and female caregivers kneel on the floor beside the bed, laying a full-body adult CPR training manikin (beige plastic body and doll face, wearing a white hospital gown) flat on its back on the floor; the bed is empty. The manikin is clearly a plastic training doll, not a real person.",
+   "wide_motion": "the two caregivers lower the manikin steadily to the floor and lay its flat on its back, careful coordinated movement, camera push-in",
+   "pose": {
+    "cg_m": "kneeling on the floor, urgent, giving instructions",
+    "cg_f": "kneeling on the floor, steady and focused"
+   },
+   "manikin": true,
+   "fix": {
+    "prompt": "Edit image 1. Keep the room, lighting, camera angle, and every caregiver exactly the same. The figure lying down is NOT a real person: replace it with a full-body adult CPR training manikin — smooth beige plastic body, bald molded plastic doll head with a simple painted face, closed plastic mouth, no hair, no real skin, lying flat on its back in the same place and pose, wearing a plain white gown. Keep the caregivers' hands where they are.",
+    "refs": []
+   }
+  },
+  "s5": {
+   "wide": "In the dim hospital ward a full-body adult CPR training manikin (beige plastic body and doll face, wearing a white hospital gown) lies flat on its back on the floor; the male caregiver kneels beside its chest with his interlocked hands, heel of the hand on the centre of the chest; the female caregiver kneels across from him. The manikin is clearly a plastic training doll, not a real person.",
+   "wide_motion": "the caregiver positions his interlocked hands on the centre of its chest and straightens his arms, the female caregiver checks the position, steady camera",
+   "pose": {
+    "cg_m": "kneeling on the floor, hands interlocked, focused",
+    "cg_f": "kneeling on the floor, watching the hand position, instructive"
+   },
+   "inserts": {
+    "1": {
+     "prompt": "Close-up of a caregiver's two hands stacked with fingers interlocked and raised, the heel of the lower hand on the centre of the chest of a beige plastic adult CPR training manikin lying on the floor. No faces.",
+     "motion": "the interlocked hands press straight down and release, slow push-in"
+    }
+   },
+   "manikin": true,
+   "fix": {
+    "prompt": "Edit image 1. Keep the room, lighting, camera angle, and every caregiver exactly the same. The figure lying down is NOT a real person: replace it with a full-body adult CPR training manikin — smooth beige plastic body, bald molded plastic doll head with a simple painted face, closed plastic mouth, no hair, no real skin, lying flat on its back in the same place and pose, wearing a plain white gown. Keep the caregivers' hands where they are.",
+    "refs": []
+   }
+  },
+  "s6": {
+   "wide": "In the dim hospital ward the male caregiver kneels on the floor performing chest compressions with straight locked arms on a full-body adult CPR training manikin (beige plastic body and doll face, wearing a white hospital gown) lying on its back on the floor, shoulders directly above his hands; the female caregiver kneels across from him counting. The manikin is clearly a plastic training doll, not a real person.",
+   "wide_motion": "the caregiver performs fast, rhythmic, straight-armed chest compressions, the female caregiver counts and coaches, steady camera",
+   "pose": {
+    "cg_m": "kneeling, arms straight, compressing, sweating, counting aloud",
+    "cg_f": "kneeling, coaching, counting along"
+   },
+   "manikin": true,
+   "fix": {
+    "prompt": "Edit image 1. Keep the room, lighting, camera angle, and every caregiver exactly the same. The figure lying down is NOT a real person: replace it with a full-body adult CPR training manikin — smooth beige plastic body, bald molded plastic doll head with a simple painted face, closed plastic mouth, no hair, no real skin, lying flat on its back in the same place and pose, wearing a plain white gown. Keep the caregivers' hands where they are.",
+    "refs": []
+   }
+  },
+  "s7": {
+   "wide": "In the dim hospital ward the male caregiver kneels beside a full-body adult CPR training manikin (beige plastic body and doll face, wearing a white hospital gown) on the floor, one hand on its forehead and two fingers lifting its chin to tilt the head back, a clear plastic CPR face shield over its mouth; the female caregiver kneels across from him watching its chest. The manikin is clearly a plastic training doll, not a real person.",
+   "wide_motion": "the caregiver tilts its head back, lifts the chin, leans down to give a rescue breath through the face shield while glancing at its chest, steady camera",
+   "pose": {
+    "cg_m": "kneeling, head tilted to watch the patient's chest, focused",
+    "cg_f": "kneeling, watching the patient's chest"
+   },
+   "manikin": true,
+   "fix": {
+    "prompt": "Edit image 1. Keep the room, lighting, camera angle, and every caregiver exactly the same. The figure lying down is NOT a real person: replace it with a full-body adult CPR training manikin — smooth beige plastic body, bald molded plastic doll head with a simple painted face, closed plastic mouth, no hair, no real skin, lying flat on its back in the same place and pose, wearing a plain white gown. Keep the caregivers' hands where they are.",
+    "refs": []
+   }
+  },
+  "s8": {
+   "wide": "In the dim hospital ward the male caregiver kneels beside a full-body adult CPR training manikin (beige plastic body and doll face, wearing a white hospital gown) on the floor, checking the side of its neck with two fingers; the female caregiver kneels across from him, gesturing to continue. The manikin is clearly a plastic training doll, not a real person.",
+   "wide_motion": "the caregiver presses two fingers beside its windpipe for a pulse check, shakes his head, the female caregiver signals to continue compressions, camera push-in",
+   "pose": {
+    "cg_m": "kneeling, two fingers on the side of the patient's neck, concentrating",
+    "cg_f": "kneeling, urging him to continue"
+   },
+   "manikin": true,
+   "fix": {
+    "prompt": "Edit image 1. Keep the room, lighting, camera angle, and every caregiver exactly the same. The figure lying down is NOT a real person: replace it with a full-body adult CPR training manikin — smooth beige plastic body, bald molded plastic doll head with a simple painted face, closed plastic mouth, no hair, no real skin, lying flat on its back in the same place and pose, wearing a plain white gown. Keep the caregivers' hands where they are.",
+    "refs": []
+   }
+  },
+  "s9": {
+   "wide": "In the dim hospital ward the male caregiver continues chest compressions on a full-body adult CPR training manikin (beige plastic body and doll face, wearing a white hospital gown) lying on the floor while the female nurse in light blue scrubs kneels beside them opening a yellow AED and peeling off the electrode pads. The manikin is clearly a plastic training doll, not a real person.",
+   "wide_motion": "the caregiver keeps compressing rhythmically, the nurse opens the AED and prepares the pads, steady camera",
+   "pose": {
+    "cg_m": "kneeling, compressing, exhausted but steady",
+    "nurse_f": "kneeling, opening a yellow AED, focused"
+   },
+   "manikin": true,
+   "fix": {
+    "prompt": "Edit image 1. Keep the room, lighting, camera angle, and every caregiver exactly the same. The figure lying down is NOT a real person: replace it with a full-body adult CPR training manikin — smooth beige plastic body, bald molded plastic doll head with a simple painted face, closed plastic mouth, no hair, no real skin, lying flat on its back in the same place and pose, wearing a plain white gown. Keep the caregivers' hands where they are.",
+    "refs": []
+   }
+  },
+  "s10": {
+   "wide": "In the hospital ward at early dawn the male caregiver kneels beside a full-body adult CPR training manikin (beige plastic body and doll face, wearing a white hospital gown) on the floor, two fingers at its neck, looking relieved; the female caregiver kneels across, relieved. The manikin is clearly a plastic training doll, not a real person.",
+   "wide_motion": "the manikin's fingers twitch and its chest rises faintly, the caregivers exchange relieved looks, slow camera push-in, soft dawn light",
+   "pose": {
+    "cg_m": "kneeling, fingers on the patient's neck, relieved",
+    "cg_f": "kneeling, explaining calmly"
+   },
+   "manikin": true,
+   "fix": {
+    "prompt": "Edit image 1. Keep the room, lighting, camera angle, and every caregiver exactly the same. The figure lying down is NOT a real person: replace it with a full-body adult CPR training manikin — smooth beige plastic body, bald molded plastic doll head with a simple painted face, closed plastic mouth, no hair, no real skin, lying flat on its back in the same place and pose, wearing a plain white gown. Keep the caregivers' hands where they are.",
+    "refs": []
+   }
+  },
+  "s11": {
+   "wide": "In the hospital ward at dawn a full-body adult CPR training manikin (beige plastic body and doll face, wearing a white hospital gown) lies on the floor turned onto its side in the recovery position, a blanket over it; the male caregiver kneels beside it and the female caregiver tucks the blanket. The manikin is clearly a plastic training doll, not a real person.",
+   "wide_motion": "the caregiver gently rolls its onto its side and positions its hand and knee, the female caregiver covers its with a blanket, slow camera push-in",
+   "pose": {
+    "cg_m": "kneeling, gently adjusting the patient's position, caring",
+    "cg_f": "kneeling, tucking a blanket, calm"
+   },
+   "manikin": true,
+   "fix": {
+    "prompt": "Edit image 1. Keep the room, lighting, camera angle, and every caregiver exactly the same. The figure lying down is NOT a real person: replace it with a full-body adult CPR training manikin — smooth beige plastic body, bald molded plastic doll head with a simple painted face, closed plastic mouth, no hair, no real skin, lying flat on its back in the same place and pose, wearing a plain white gown. Keep the caregivers' hands where they are.",
+    "refs": []
+   }
+  },
+  "s12": {
+   "wide": "In a bright hospital training room a full-body adult CPR training manikin lies on a mat on the floor; the female caregiver stands beside it explaining while the male caregiver kneels next to it holding a clear plastic face shield and an alcohol swab.",
+   "wide_motion": "the female caregiver explains and points at the manikin, the male caregiver wipes the manikin's mouth with an alcohol swab and nods, slow camera push-in",
+   "pose": {
+    "cg_f": "standing, explaining, pointing at the CPR manikin",
+    "cg_m": "kneeling by the manikin, holding an alcohol swab, determined"
+   }
+  }
+ }
+}
