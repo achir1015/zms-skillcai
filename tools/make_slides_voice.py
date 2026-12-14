@@ -156,14 +156,22 @@ def build_json(uid):
 def main():
     args = sys.argv[1:]
     langs = [a for a in args if a in LANGS] or LANGS
-    units = [a for a in args if re.fullmatch(r"\d\d", a)] or ["%02d" % i for i in range(1, 18)]
+    units = [a for a in args if re.fullmatch(r"\d\d", a)] or ["%02d" % i for i in range(8)]
     for uid in units:
         build_json(uid)
     made = 0
     for lang in langs:
         # 每種語言一份紀錄檔，不同語言可以同時跑
         mf = MANIFEST if lang == "zh" else os.path.join(OUT, "manifest-%s.json" % lang)
-        done = json.load(open(mf, encoding="utf-8")) if os.path.isfile(mf) else {}
+        # 同一種語言想分單元同時跑：設 SLIDES_TAG，各行程寫自己的紀錄檔 manifest-<語言>-<標記>.json；讀的時候全部合併
+        tag = os.environ.get("SLIDES_TAG")
+        done = {}
+        for f in sorted(os.listdir(OUT)):
+            if f == os.path.basename(mf) or (lang != "zh" and f.startswith("manifest-%s-" % lang) and f.endswith(".json")):
+                done.update(json.load(open(os.path.join(OUT, f), encoding="utf-8")))
+        if tag:
+            mf = os.path.join(OUT, "manifest-%s-%s.json" % (lang, tag))
+            done.update(json.load(open(mf, encoding="utf-8")) if os.path.isfile(mf) else {})
         os.makedirs(os.path.join(OUT, lang), exist_ok=True)
         for uid in units:
             says = load(uid, lang)
