@@ -1,0 +1,5 @@
+pywebview==6.2.1
+pymysql
+certifi
+pillow
+pyinstaller

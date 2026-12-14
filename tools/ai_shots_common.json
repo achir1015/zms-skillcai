@@ -1,0 +1,24 @@
+{
+ "style": "Photorealistic cinematic film still, real people in a real Taiwanese hospital, shot on a full-frame cinema camera with a 35mm lens, natural soft window and ceiling light, true-to-life skin texture and fabric detail, realistic proportions, documentary teaching-film look, gentle teal and warm neutral colour grade. Not a cartoon, not anime, not 3D CG, not an illustration. Faces faithful to their reference photos. No text, no watermark, no extra people. Each person wears exactly the clothes shown in their own reference image; never swap or copy clothing between people. Everyone is Taiwanese (East Asian) with natural Asian facial features; no Western or Caucasian faces, no foreign-looking people.",
+ "people": {
+  "nurse_f": "the Taiwanese young female nurse (about 22) in light blue nurse scrubs (pale sky blue, not teal, not green)",
+  "nurse_m": "the Taiwanese young male nurse (about 22) in light blue nurse scrubs (pale sky blue, not teal, not green)",
+  "cg_m": "the Taiwanese 35-year-old male caregiver wearing an orange caregiver vest over a navy polo shirt and dark trousers",
+  "cg_f": "the Taiwanese 40-year-old female caregiver wearing an orange caregiver vest over a teal polo shirt and a dark navy apron",
+  "patient_m": "the Taiwanese elderly man (about 70) with glasses in blue-and-white striped pajamas",
+  "patient_f": "the Taiwanese elderly woman (about 70) in a light hospital gown",
+  "family_m": "the Taiwanese young man (about 20) in a dark green jacket over an olive t-shirt",
+  "family_f": "the Taiwanese young woman (about 20) visiting family, in casual clothes"
+ },
+ "places": {
+  "ward_night": "a Taiwanese hospital ward at night, warm bedside lamp, dark window with city lights, hospital bed with light blue blanket",
+  "station": "a bright Taiwanese hospital nursing station with counter, computer and charts",
+  "sink": "a hospital hand-washing sink area with a wall-mounted hand soap dispenser and alcohol hand rub bottle",
+  "utility": "a clean hospital utility room with stainless counter, small fridge for ice packs and supply shelves",
+  "ward": "a bright, clean Taiwanese hospital ward in the daytime, window with soft daylight, hospital bed with side rails and light blue blanket, privacy curtain, bedside cabinet",
+  "corridor": "a bright Taiwanese hospital corridor with handrails and soft daylight",
+  "lounge": "a sunny hospital lounge with a large window, plants and benches",
+  "bathroom": "a clean hospital bathroom with grab bars and a shower chair"
+ },
+ "modesty": "Always modest and respectful: the patient stays covered with a sheet, towel or gown; show only hands, faces and equipment; no exposed body."
+}

@@ -1,0 +1,155 @@
+/* 技術士動漫 CAI 專用：單元目錄、故事學習本、動漫播放器、測驗、人物與分鏡 */
+
+/* ---------- 單元目錄 ---------- */
+.ugrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.ucard { display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left; border-radius: 16px; border: 1px solid #dfe6f0; background: #fff; box-shadow: 0 2px 6px rgba(15,23,42,.07); }
+.ucard:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15,23,42,.13); background: #fff; }
+.ucard.passed { border-color: #86efac; }
+.ucard.learning { border-color: #93c5fd; }
+.ucover { position: relative; height: 128px; background: linear-gradient(135deg, #cfe3f5, #d8efe9); overflow: hidden; }
+.ucover > img:first-child { width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+.ufaces { position: absolute; left: 10px; bottom: 8px; display: flex; }
+.ufaces img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid #fff; margin-right: -10px; box-shadow: 0 2px 5px rgba(0,0,0,.25); background: #eee; }
+.uno { position: absolute; top: 8px; right: 10px; background: rgba(22,70,140,.92); color: #fff; font-weight: 800; border-radius: 10px; padding: 2px 10px; font-size: 18px; }
+.ubody { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 4px; }
+.ubody small { color: var(--teal); font-weight: 700; }
+.ubody b { font-size: 18px; color: var(--navy); }
+.ubody p { margin: 2px 0; color: #475569; font-size: 14px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ubody .meta { font-size: 12px; color: var(--muted); }
+.ubody .st { font-size: 13px; font-weight: 700; }
+input.wide { width: 100%; }
+
+/* ---------- 人物 ---------- */
+.cast-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.cast-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 6px; border-radius: 12px; background: #f8fbff; border: 1px solid #dbe6f3; }
+.cast-card img { width: 78px; height: 78px; border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.cast-card img.full { width: auto; height: 210px; border-radius: 0; border: 0; box-shadow: none; object-fit: contain; margin-bottom: -40px; }
+.cast-card.big img:not(.full) { position: relative; z-index: 1; }
+.cast-card b { margin-top: 6px; }
+.cast-card small { color: var(--muted); font-size: 12px; }
+.cast-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.cast-chip { display: inline-flex; align-items: center; gap: 5px; border: 2px solid #ccc; border-radius: 20px; padding: 2px 10px 2px 2px; background: #fff; font-size: 14px; font-weight: 700; }
+.cast-chip img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: top; }
+.cast-chip small { font-weight: 400; color: var(--muted); font-size: 12px; }
+
+/* ---------- 上課：單元標題 ---------- */
+.unit-head { display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: linear-gradient(135deg, #fff, #eaf4ff); }
+.uh-left { display: flex; gap: 14px; align-items: center; }
+.uh-no { background: linear-gradient(180deg, #2f7cf0, #1d4ed8); color: #fff; font-weight: 800; border-radius: 14px; padding: 10px 12px; text-align: center; min-width: 74px; box-shadow: 0 3px 0 #173ea8; }
+.unit-head h1 { margin: 0; font-size: 24px; color: var(--navy); }
+.unit-head p { margin: 2px 0; }
+.uh-right { display: flex; gap: 8px; align-items: center; }
+.pill { border-radius: 20px; padding: 4px 12px; background: #e0f2fe; color: #075985; font-weight: 700; font-size: 14px; }
+.pill.ok { background: #dcfce7; color: #166534; }
+.stage-tabs button { font-size: 16px; padding: 9px 16px; }
+
+/* ---------- 故事學習本 ---------- */
+.book { display: grid; grid-template-columns: 230px 1fr; gap: 14px; align-items: start; }
+.book-toc { position: sticky; top: 0; background: #fff; border-radius: 14px; padding: 12px; border: 1px solid #e7ecf3; display: flex; flex-direction: column; gap: 4px; }
+.book-toc button { text-align: left; border: none; background: transparent; padding: 7px 9px; font-size: 14px; }
+.book-toc button.on { background: #e8f1ff; color: var(--navy); font-weight: 800; }
+.book-page { background: #fffdf7; border-radius: 16px; padding: 24px clamp(16px, 4vw, 48px); border: 1px solid #efe6cf; box-shadow: 0 2px 10px rgba(120,90,20,.08); max-width: 900px; }
+.book-no { color: #b45309; font-weight: 700; font-size: 14px; }
+.book-page h2 { color: #7c2d12; font-size: 24px; margin: 6px 0 14px; }
+.book-page p { font-size: 18px; line-height: 2; text-indent: 2em; margin: 0 0 12px; color: #292524; }
+.book-key { background: #fff7e6; border-left: 6px solid #f59e0b; border-radius: 10px; padding: 10px 14px; margin: 16px 0 10px; }
+.book-key p { text-indent: 0; font-size: 17px; margin: 4px 0; font-weight: 700; }
+.item-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { background: #fde68a; color: #78350f; border-radius: 12px; padding: 1px 9px; font-size: 13px; font-weight: 700; cursor: help; }
+.book-audit { margin: 8px 0; font-size: 15px; }
+.book-audit summary { cursor: pointer; color: var(--navy); font-weight: 700; }
+.book-audit li { margin: 4px 0; line-height: 1.6; }
+.book-nav { display: flex; gap: 8px; margin-top: 18px; align-items: center; }
+
+/* ---------- 動漫分鏡 ---------- */
+.anime-wrap { display: grid; grid-template-columns: 1fr 250px; gap: 14px; align-items: start; }
+.anime-main { min-width: 0; }
+.anime-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0f172a; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(15,23,42,.25); cursor: pointer; }
+.anime-stage:fullscreen { border-radius: 0; display: flex; align-items: center; }
+.anime-canvas { width: 100%; height: 100%; display: block; object-fit: contain; }
+.anime-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.anime-cap { margin-top: 6px; }
+.scene-list { background: #fff; border-radius: 14px; padding: 10px; border: 1px solid #e7ecf3; display: flex; flex-direction: column; gap: 3px; max-height: 76vh; overflow: auto; }
+.scene-list button { display: flex; gap: 8px; align-items: center; text-align: left; border: none; background: transparent; padding: 6px 7px; font-size: 14px; }
+.scene-list button .n { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #e2e8f0; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+.scene-list button.on { background: #e8f1ff; font-weight: 800; color: var(--navy); }
+.scene-list button.on .n { background: var(--navy); color: #fff; }
+
+/* ---------- 測驗 ---------- */
+.qcard { border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; margin: 10px 0; background: #fbfdff; }
+.qcard.right { border-color: #86efac; background: #f0fdf4; }
+.qcard.wrong { border-color: #fca5a5; background: #fef2f2; }
+.qhead { display: flex; gap: 8px; align-items: baseline; font-size: 17px; line-height: 1.6; }
+.qn { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; }
+.qt { flex: none; font-size: 12px; font-weight: 800; border-radius: 8px; padding: 1px 7px; background: #dbeafe; color: #1e40af; }
+.qt.multi { background: #fce7f3; color: #9d174d; }
+.opts { display: grid; gap: 6px; margin: 10px 0 4px 36px; }
+.opt { display: flex; gap: 8px; align-items: center; border: 1px solid #dbe3ee; border-radius: 10px; padding: 8px 10px; cursor: pointer; background: #fff; font-size: 16px; }
+.opt:hover { background: #f1f6fd; }
+.opt input { width: 18px; height: 18px; flex: none; }
+.opt .ol { flex: none; font-weight: 800; color: var(--navy); }
+.qcard.right .opt.ans, .qcard.wrong .opt.ans { border-color: #16a34a; background: #dcfce7; font-weight: 700; }
+.qres p { margin: 6px 0 0 36px; line-height: 1.6; }
+.quiz-result .card.pass { background: #f0fdf4; border-color: #86efac; }
+.quiz-result .card.fail { background: #fff7ed; border-color: #fdba74; }
+
+/* ---------- 稽核表、分鏡腳本 ---------- */
+.audit-table td:first-child { font-weight: 800; color: var(--navy); width: 56px; text-align: center; }
+.audit-table td { vertical-align: top; line-height: 1.6; }
+.audit-table ul { margin: 4px 0; padding-left: 18px; color: #475569; }
+.scene-card { display: grid; grid-template-columns: 260px 1fr; gap: 16px; }
+.sc-left { display: flex; flex-direction: column; gap: 6px; }
+.sc-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: #e2e8f0; }
+.sc-body h3 { margin: 0 0 6px; color: var(--navy); }
+table.script { border-collapse: collapse; width: 100%; }
+table.script td { padding: 5px 8px; border-bottom: 1px dashed #e2e8f0; font-size: 15px; line-height: 1.6; vertical-align: top; }
+table.script td.who { white-space: nowrap; font-weight: 800; width: 70px; }
+table.script td:last-child { width: 40px; }
+.act { margin-left: 6px; font-size: 12px; background: #fef3c7; color: #92400e; border-radius: 8px; padding: 0 6px; }
+
+/* ---------- 手機、窄螢幕 ---------- */
+@media (max-width: 900px) {
+  .book { grid-template-columns: 1fr; }
+  .book-toc { position: static; flex-direction: row; overflow-x: auto; }
+  .book-toc b { display: none; }
+  .book-toc button { white-space: nowrap; }
+  .book-page p { font-size: 17px; }
+  .anime-wrap { grid-template-columns: 1fr; }
+  .scene-list { flex-direction: row; overflow-x: auto; max-height: none; }
+  .scene-list b { display: none; }
+  .scene-list button { white-space: nowrap; }
+  .scene-card { grid-template-columns: 1fr; }
+  .opts { margin-left: 0; }
+  .qres p { margin-left: 0; }
+  .unit-head h1 { font-size: 20px; }
+}
+
+/* AI 國漫 / 分鏡動畫 切換 */
+.seg-switch { display: inline-flex; gap: 4px; padding: 4px; background: #e8efed; border-radius: 999px; margin: 0 0 10px; }
+.seg-switch button { border: 0; background: transparent; padding: 6px 16px; border-radius: 999px; font-weight: 600; color: #3d4b5c; cursor: pointer; }
+.seg-switch button.on { background: #2f7f86; color: #fff; box-shadow: 0 2px 6px rgba(47,127,134,.35); }
+.anime-stage.film { cursor: default; background: #000; }
+.anime-stage.film video { object-fit: contain; }
+
+/* 參考影片特寫 */
+.ref-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 14px; align-items: start; }
+.ref-video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; }
+.ref-cap { margin-top: 8px; }
+.ref-title { font-weight: 700; }
+.ref-note { margin-top: 6px; padding: 8px 12px; border-radius: 8px; background: #fff4d6; border: 1px solid #f0c75e; color: #6b4a00; }
+.ref-list button { display: block; width: 100%; text-align: left; }
+@media (max-width: 860px) { .ref-layout { grid-template-columns: 1fr; } }
+
+/* ---------- 單元簡報（講師配音） ---------- */
+.slide-wrap { max-width: 1100px; }
+.slide-stage { position: relative; width: 100%; aspect-ratio: 1376 / 768; background: #0f172a; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(15,23,42,.25); cursor: pointer; }
+.slide-stage:fullscreen { border-radius: 0; display: flex; align-items: center; justify-content: center; }
+.slide-img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.slide-no { padding: 0 6px; color: var(--muted, #64748b); font-weight: 700; }
+.slide-sub { margin-top: 10px; background: #fff; border: 1px solid #e7ecf3; border-left: 5px solid var(--navy); border-radius: 12px; padding: 12px 16px; font-size: 18px; line-height: 1.75; min-height: 3.5em; }
+.slide-thumbs { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; padding-bottom: 6px; }
+.slide-thumbs button { flex: 0 0 auto; padding: 3px; border-radius: 8px; position: relative; background: #fff; }
+.slide-thumbs button img { width: 120px; aspect-ratio: 1376 / 768; display: block; border-radius: 5px; }
+.slide-thumbs button span { position: absolute; left: 6px; top: 4px; background: rgba(15,23,42,.75); color: #fff; font-size: 12px; border-radius: 9px; padding: 0 6px; }
+.slide-thumbs button.on { outline: 3px solid var(--navy); }
+@media (max-width: 700px) { .slide-sub { font-size: 16px; } .slide-thumbs button img { width: 84px; } }
