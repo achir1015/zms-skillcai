@@ -292,3 +292,7 @@ pre.code .nu { color: #fbbf24; } pre.code .fn { color: #60a5fa; } pre.code .bi {
 .qimg { display: block; max-width: 160px; margin: 6px 0; }
 .clock { margin-left: auto; font-size: 18px; color: #b45309; }
 b.ok { color: #15803d; } b.bad { color: #b91c1c; }
+
+/* 實務示範：Google 雲端硬碟播放器 */
+.demo-stage { margin: 10px 0; }
+.drive-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }

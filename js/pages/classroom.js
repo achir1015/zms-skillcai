@@ -1,4 +1,4 @@
-/* 上課：① 單元簡報（講師配音，七種語言）→ ② 故事學習本（像小說一章一章讀）→ ③ 故事影片（寫實演出、真實特寫、真人配音）→ ④ 實務示範（官方術科示範重製、換人、模型人保留）→ ⑤ 測驗（單選＋複選，80 分通過）；另有「評審表」對照。
+/* 上課：① 單元簡報（講師配音，七種語言）→ ② 故事學習本（像小說一章一章讀）→ ③ 故事影片（寫實演出、真實特寫、真人配音）→ ④ 實務示範（官方術科示範影片，去除片頭，密碼解鎖）→ ⑤ 測驗（單選＋複選，80 分通過）；另有「評審表」對照。
  * 上課時間、讀到第幾章、看到第幾個分鏡、測驗結果都記在學習紀錄。 */
 (function (global) {
   'use strict';
@@ -377,80 +377,100 @@
       };
     },
 
-    // ================================================================ 實務示範（官方術科示範重製：真人換成本系統角色、模型人保留、省略片頭）
-    // assets/film/demo/<單元>.json：{ videos:[{ key, label, file, marks:[{ t 秒, title, items }] }] }，影片 assets/film/demo/<file>
-    async demoInfo() {
-      if (this.u._demo === undefined) {
-        const get = (base) => fetch(base + 'demo/' + this.u.id + '.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-        let d = await get('assets/film/');
-        if (d) d._base = 'assets/film/demo/';
-        else if ((d = await get(FILM_REMOTE))) d._base = FILM_REMOTE + 'demo/';
-        this.u._demo = d;
-      }
-      return this.u._demo;
+    // ================================================================ 實務示範（官方術科示範影片，去除片頭）
+    // 影片不在程式裡：電腦版優先從使用者自己的資料夾播放（pc/server.py ref_folders），
+    // 其他情況用 Google 雲端硬碟的播放器（雲端共用設為「限制」，只有授權帳號看得到）。
+    // 影片清單 assets/officialdemo.enc.json 用密碼加密（tools/make_official_demo.py），輸入密碼才解得開。
+    async demoList() {
+      const saved = global.sessionStorage.getItem('sc.demo');
+      if (saved) { try { return JSON.parse(saved); } catch (e) { /* 重新輸入 */ } }
+      return null;
+    },
+
+    async demoUnlock(pw) {
+      const enc = await fetch('assets/officialdemo.enc.json', { cache: 'no-cache' }).then((r) => r.json());
+      const b = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b(enc.salt), iterations: enc.iter },
+        base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b(enc.iv) }, key, b(enc.data));   // 密碼錯會丟出例外
+      const list = JSON.parse(new TextDecoder().decode(plain));
+      global.sessionStorage.setItem('sc.demo', JSON.stringify(list));     // 關掉瀏覽器／程式就要重新輸入
+      return list;
     },
 
     async demo() {
-      const u = this.u;
-      const d = await this.demoInfo();
+      const u = this.u, P = global.Platform;
       const box = h('section', { class: 'card' });
       this.box.append(box);
       box.append(h('h2', {}, '🎥 實務示範　' + u.title),
-        h('p', { class: 'hint' }, '依術科測試的操作流程重新製作的示範影片：人物換成本系統的照服員與病人，練習用的模型人（假人）保留，省略片頭直接進入操作。',
+        h('p', { class: 'hint' }, '官方術科示範影片，已跳過片頭，直接從應檢人進場開始。影片有著作權，只供授權學員觀看，請勿下載或轉傳。',
           h('b', {}, '考試以評審表為準。')));
-      if (!d || !d.videos || !d.videos.length) {
-        box.append(h('p', { class: 'warn' }, '這個單元的示範影片還在製作中，先看故事影片和評審表對照。'),
+      let list = await this.demoList();
+      if (!list) {
+        const inp = h('input', { type: 'password', placeholder: '請輸入官方示範影片密碼', autocomplete: 'off' });
+        const go = async () => {
+          try { await this.demoUnlock(inp.value); global.UI.toast('已解鎖官方示範影片', 'ok'); this.go('demo'); }
+          catch (e) { global.UI.toast('密碼不正確', 'err'); inp.select(); }
+        };
+        inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+        box.append(h('div', { class: 'form row-flex' }, '🔒 ', inp, h('button', { class: 'primary', onclick: go }, '解鎖')),
+          h('p', { class: 'muted small' }, '沒有密碼可以先看故事影片和評審表對照，再做測驗。'),
+          h('button', { onclick: () => this.go('quiz') }, '直接做測驗 ▶'));
+        return;
+      }
+      const vids = (list.units || {})[u.id] || [];
+      if (!vids.length) {
+        box.append(h('p', {}, '這個單元沒有官方示範影片（共通技術「洗手」在每個術科影片的準備工作裡都有示範）。'),
           h('button', { class: 'primary', onclick: () => this.go('quiz') }, '直接做測驗 ▶'));
         return;
       }
-      const video = h('video', { controls: true, playsinline: true, preload: 'metadata', class: 'ref-video' });
-      const cap = h('div', { class: 'ref-cap' });
-      const list = h('div', { class: 'scene-list ref-list' });
+      let local = null;                          // 電腦版：本機資料夾有這支影片就直接播（可以精準跳過片頭）
+      if (P.desktop) { try { local = await P.get('refinfo'); } catch (e) { local = null; } }
       const pick = h('div', { class: 'row-flex' });
-      let V = null;
-      const mark = (i) => { video.currentTime = V.marks[i].t; video.play().catch(() => 0); };
-      const load = (v) => {
-        V = v; V.marks = V.marks || [];
-        video.src = d._base + v.file;
+      const stage = h('div', { class: 'demo-stage' });
+      const note = h('p', { class: 'muted small' });
+      const show = (v) => {
         global.UI.$$('button', pick).forEach((b) => b.classList.toggle('on', b.dataset.k === v.key));
-        list.innerHTML = '';
-        V.marks.forEach((m, i) => list.append(h('button', { onclick: () => mark(i) },
-          h('b', {}, String(i + 1)), ' ' + m.title, h('span', { class: 'hint' }, '　' + (m.items || []).join('、')))));
-        const first = this.demoItem ? V.marks.findIndex((m) => (m.items || []).includes(this.demoItem)) : -1;
-        this.demoItem = '';
-        if (first >= 0) video.addEventListener('loadedmetadata', () => mark(first), { once: true });
+        stage.innerHTML = '';
+        const files = local && local.units && local.units[u.id] ? local.units[u.id].files : [];
+        if (files.includes(v.file)) {
+          const video = h('video', { controls: true, playsinline: true, preload: 'metadata', class: 'ref-video', controlsList: 'nodownload',
+            oncontextmenu: (e) => e.preventDefault(),
+            src: 'refvideo/' + u.id + '/' + encodeURIComponent(v.file) + '?k=' + encodeURIComponent(P.key) });
+          video.addEventListener('loadedmetadata', () => { video.currentTime = v.start || 0; }, { once: true });
+          stage.append(video);
+          note.textContent = '從這台電腦的影片資料夾播放，已自動跳過前 ' + Math.floor(v.start || 0) + ' 秒片頭。';
+          this.player = { destroy() { video.pause(); video.src = ''; }, pause() { video.pause(); }, play() { video.play(); } };
+        } else {
+          stage.append(h('iframe', { class: 'drive-frame', allow: 'autoplay; fullscreen', allowfullscreen: true,
+            src: 'https://drive.google.com/file/d/' + v.drive + '/preview' }));
+          note.textContent = '由 Google 雲端硬碟播放（要用已授權的 Google 帳號登入）。前 ' + Math.floor(v.start || 0) + ' 秒是片頭，可以直接拖到 0:' + String(Math.ceil(v.start || 0)).padStart(2, '0') + ' 開始看。';
+          this.player = { destroy() { stage.innerHTML = ''; }, pause() {}, play() {} };
+        }
       };
-      video.addEventListener('timeupdate', () => {
-        if (!V) return;
-        let k = -1;
-        V.marks.forEach((m, i) => { if (video.currentTime >= m.t) k = i; });
-        global.UI.$$('button', list).forEach((b, i) => b.classList.toggle('on', i === k));
-        cap.textContent = k >= 0 ? (k + 1) + '. ' + V.marks[k].title + '　評審題號 ' + (V.marks[k].items || []).join('、') : '';
-      });
-      if (d.videos.length > 1) d.videos.forEach((v) => pick.append(h('button', { 'data-k': v.key, onclick: () => load(v) }, v.label)));
-      box.append(pick, h('div', { class: 'ref-layout' }, h('div', {}, video, cap), list),
-        h('p', {}, h('button', { class: 'primary', onclick: () => this.go('quiz') }, '看完了，做測驗 ▶')));
-      const want = this.demoItem ? d.videos.find((v) => (v.marks || []).some((m) => (m.items || []).includes(this.demoItem))) : null;
-      load(want || d.videos[0]);
-      this.player = { destroy() { video.pause(); video.src = ''; }, pause() { video.pause(); }, play() { video.play(); } };
+      if (vids.length > 1) vids.forEach((v) => pick.append(h('button', { 'data-k': v.key, onclick: () => show(v) }, v.label)));
+      box.append(pick, stage, note,
+        h('p', {}, h('button', { class: 'primary', onclick: () => this.go('quiz') }, '看完了，做測驗 ▶'),
+          ' ', h('button', { class: 'small', onclick: () => { global.sessionStorage.removeItem('sc.demo'); this.go('demo'); } }, '🔒 重新上鎖')));
+      show(vids[0]);
     },
 
     // ================================================================ 評審表對照
     async audit() {
       const u = this.u;
-      const dm = await this.demoInfo();
-      const marks = dm && dm.videos ? dm.videos.flatMap((v) => v.marks || []) : [];
+
       const where = (no) => {
         const ch = u.book.findIndex((c) => (c.items || []).includes(no));
         const sc = u.scenes.findIndex((s) => (s.items || []).includes(no));
         return h('div', { class: 'row-flex' },
           ch >= 0 ? h('button', { class: 'small', onclick: () => { this.chapter = ch; this.go('book'); } }, '📖 第 ' + (ch + 1) + ' 章') : null,
           sc >= 0 ? h('button', { class: 'small', onclick: async () => { await this.go('anime'); this.player.goScene(sc); this.player.play(); } }, '🎬 分鏡 ' + (sc + 1)) : null,
-          marks.some((m) => (m.items || []).includes(no)) ? h('button', { class: 'small', onclick: () => { this.demoItem = no; this.go('demo'); } }, '🎥 實務示範') : null);
+          null);
       };
       this.box.append(h('section', { class: 'card' },
         h('h2', {}, '📋 ' + u.title + '　評審表（' + u.audit.length + ' 項）'),
-        h('p', { class: 'hint' }, '依照顧服務員單一級技術士技能檢定術科評審表整理（用自己的話改寫）。每一項都可以跳到故事章節、故事影片或實務示範。'),
+        h('p', { class: 'hint' }, '依照顧服務員單一級技術士技能檢定術科評審表整理（用自己的話改寫）。每一項都可以跳到故事章節或故事影片。'),
         h('div', { class: 'table-wrap' }, h('table', { class: 'audit-table' },
           h('tr', {}, h('th', {}, '題號'), h('th', {}, '評審項目'), h('th', {}, '在哪裡學')),
           u.audit.map((a) => h('tr', {}, h('td', {}, a.no), h('td', {}, a.text, a.sub ? h('ul', {}, a.sub.map((s) => h('li', {}, s))) : null), h('td', {}, where(a.no))))))));

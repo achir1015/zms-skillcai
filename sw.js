@@ -27,6 +27,7 @@ const CORE = [
   'js/pages/classroom.js',
   'js/pages/written.js',
   'assets/written/bank.json',
+  'assets/officialdemo.enc.json',
   'js/pages/studio.js',
   'js/pages/records.js',
   'js/pages/admin.js',

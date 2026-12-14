@@ -23,9 +23,9 @@ window.PC_LESSONS = [
     { sel: '.book-key', do: '', say: '點開對照評審表原文，就能看到這一章對應的評審項目。' },
     { sel: '.anime-stage', do: 'stage:anime', say: '第三步故事影片：用寫實畫面把每個評審步驟演出來，每一句都是真人配音，畫面上會標出評審重點。' },
     { sel: '.scene-list', do: '', say: '右邊是分鏡清單，想複習哪一段，點一下就從那裡開始演。' },
-    { sel: '.stage-box', do: 'stage:demo', say: '第四步實務示範：照術科測試的流程重新製作，人物換成我們的照服員，練習用的模型人保留，片頭省略，直接看操作。' },
+    { sel: '.stage-box', do: 'stage:demo', say: '第四步實務示範：看官方的術科示範影片，片頭已經跳過，直接從應檢人進場開始。影片有著作權，要輸入老師給的密碼才能觀看。' },
     { sel: '.qcard', do: 'stage:quiz', say: '第五步測驗：有單選也有複選，題目和選項每次順序都不一樣。答對八成就通過。' },
-    { sel: '.audit-table', do: 'stage:audit', say: '評審表對照列出這個單元的每一個評審項目，旁邊的按鈕可以直接跳回故事章節、故事影片或實務示範。' },
+    { sel: '.audit-table', do: 'stage:audit', say: '評審表對照列出這個單元的每一個評審項目，旁邊的按鈕可以直接跳回故事章節或故事影片複習。' },
   ] },
   { id: 'written', title: '學科測驗', desc: '模擬考、單元練習', steps: [
     { sel: '#main .card', do: 'go:written', say: '學科測驗有八百多題，模擬考會照各單元比例抽八十題，限時一百分鐘，六十分及格。' },

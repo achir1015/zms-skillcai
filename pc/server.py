@@ -424,21 +424,23 @@ def api_native(h, q, body):
     raise BizError("沒有這個功能")
 
 
-# ==================================================================== 參考影片（使用者提供的教學影片，只在本機播放）
+# ==================================================================== 官方示範影片（使用者自己的影片，只在本機播放）
 def _refroot_file():
     from .settings import data_dir
     return os.path.join(data_dir(), "refroot.txt")
 
 
 def ref_root():
-    """參考影片的上層資料夾：裡面有「01冰枕…」「02口腔…」這種以單元編號開頭的資料夾。"""
+    """官方示範影片的上層資料夾：裡面有「01_生命徵象測量」「06_會陰沖洗及尿管清潔 女性」這種以單元編號開頭的資料夾
+    （影片只在使用者自己的電腦，不打包進程式）。也可以是 Google 雲端硬碟電腦版同步下來的資料夾。"""
     try:
         r = open(_refroot_file(), encoding="utf-8").read().strip()
         if r and os.path.isdir(r):
             return r
     except OSError:
         pass
-    for c in (os.path.dirname(program_dir()), os.path.join(os.path.expanduser("~"), "照顧服務員評審項目"), "E:\\照顧服務員評審項目"):
+    for c in (os.path.join(os.path.dirname(program_dir()), "全華"), os.path.join(os.path.dirname(os.path.dirname(program_dir())), "全華"),
+              os.path.join(os.path.expanduser("~"), "全華"), "E:\\長期照顧服務員技術士考試\\全華"):
         if c and os.path.isdir(c) and any(re.match(r"\d\d\D", n) and os.path.isdir(os.path.join(c, n)) for n in os.listdir(c)):
             return c
     return ""
@@ -451,15 +453,15 @@ def ref_folders():
         for n in sorted(os.listdir(root)):
             d = os.path.join(root, n)
             mm = re.match(r"(\d\d)\D", n)
-            if mm and os.path.isdir(d) and mm.group(1) not in out and any(f.lower().endswith(".mp4") for f in os.listdir(d)):
-                out[mm.group(1)] = d
+            if mm and os.path.isdir(d) and any(f.lower().endswith(".mp4") for f in os.listdir(d)):
+                out.setdefault(mm.group(1), []).append(d)     # 06 有女性、男性兩個資料夾
     return out
 
 
 def api_refinfo(h, q, body):
     f = ref_folders()
-    return dict(root=ref_root(), units={k: dict(folder=os.path.basename(v),
-                                                files=sorted(x for x in os.listdir(v) if x.lower().endswith(".mp4")))
+    return dict(root=ref_root(), units={k: dict(folder="、".join(os.path.basename(d) for d in v),
+                                                files=sorted(x for d in v for x in os.listdir(d) if x.lower().endswith(".mp4")))
                                         for k, v in f.items()})
 
 
@@ -599,20 +601,20 @@ class Handler(BaseHTTPRequestHandler):
                 pass
 
     def _refvideo(self, rel, q):
-        """參考影片：只放在使用者自己的資料夾（不打包進程式），網址 refvideo/<單元>/<檔名>?k=金鑰"""
+        """官方示範影片：只放在使用者自己的資料夾（不打包進程式），網址 refvideo/<單元>/<檔名>?k=金鑰"""
         if not self._key_ok(q):
             return self._send(403, b"forbidden", "text/plain")
         parts = rel.split("/")
         if len(parts) != 3 or not re.fullmatch(r"\d\d", parts[1]):
             return self._send(404, b"not found", "text/plain")
-        folder = ref_folders().get(parts[1])
         name = os.path.basename(parts[2])
-        if not folder or not name.lower().endswith(".mp4"):
+        if not name.lower().endswith(".mp4"):
             return self._send(404, b"not found", "text/plain")
-        fp = os.path.join(folder, name)
-        if not os.path.isfile(fp) or os.path.dirname(os.path.normpath(fp)) != os.path.normpath(folder):
-            return self._send(404, b"not found", "text/plain")
-        return self._send_file(fp, "video/mp4")
+        for folder in ref_folders().get(parts[1], []):
+            fp = os.path.join(folder, name)
+            if os.path.isfile(fp) and os.path.dirname(os.path.normpath(fp)) == os.path.normpath(folder):
+                return self._send_file(fp, "video/mp4")
+        return self._send(404, b"not found", "text/plain")
 
 
 class Server(ThreadingHTTPServer):
