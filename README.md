@@ -1,4 +1,14 @@
 # 資料助秘長期照顧服務員技術士考試動漫CAI
+<img width="640" height="360" alt="image" src="https://github.com/user-attachments/assets/2ce37f9d-743c-41c3-af17-266adc1d3684" />
+說明
+
+
+https://github.com/user-attachments/assets/f49210ce-bd57-4cb3-8455-a05cc9bfba09
+
+
+https://github.com/user-attachments/assets/41b5f052-c79e-4f79-90a0-182a49f5e3d8
+
+
 
 準備「照顧服務員單一級技術士技能檢定」用的電腦輔助教學系統。術科七項技術加上共通的洗手，共 8 個單元，每個單元的評審項目都改寫成發生在醫院病房裡的小故事，配上寫實故事影片、實務示範、真人語音與測驗；學科整合 [照顧服務員學科測驗](https://github.com/achir1015/zms-care-quiz) 的題庫，可以做模擬考與單元練習。
 
