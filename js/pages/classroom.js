@@ -445,14 +445,25 @@
         } else {
           // 雲端硬碟上的剪輯版：網址只在密碼加密的清單裡，密碼解鎖後直接在這裡播放
           const view = 'https://drive.google.com/file/d/' + v.drive + '/view';
-          stage.append(h('iframe', { class: 'drive-frame', allow: 'autoplay; fullscreen', allowfullscreen: true,
-            src: 'https://drive.google.com/file/d/' + v.drive + '/preview' }));
+          const iframe = () => h('iframe', { class: 'drive-frame', allow: 'autoplay; fullscreen', allowfullscreen: true,
+            src: 'https://drive.google.com/file/d/' + v.drive + '/preview' });
+          if (list.gkey) {
+            // 有 API 金鑰：用瀏覽器自己的播放器從 Google Drive API 串流（手機 Safari 擋第三方 Cookie，嵌入播放器播不出來）
+            const video = h('video', { controls: true, playsinline: true, preload: 'metadata', class: 'ref-video', controlsList: 'nodownload',
+              oncontextmenu: (e) => e.preventDefault(),
+              src: 'https://www.googleapis.com/drive/v3/files/' + v.drive + '?alt=media&key=' + encodeURIComponent(list.gkey) });
+            video.addEventListener('error', () => { if (video.isConnected) video.replaceWith(iframe()); }, { once: true });
+            stage.append(video);
+            this.player = { destroy() { video.pause(); video.removeAttribute('src'); stage.innerHTML = ''; }, pause() { video.pause(); }, play() { video.play(); } };
+          } else {
+            stage.append(iframe());
+            this.player = { destroy() { stage.innerHTML = ''; }, pause() {}, play() {} };
+          }
           stage.append(h('div', { class: 'row-flex small', style: 'margin-top:8px' },
             h('span', { class: 'muted' }, '畫面沒出來？'),
             h('button', { class: 'small', onclick: () => P.openUrl(view) }, '在瀏覽器開啟影片')));
           note.textContent = (v.trimmed ? '剪輯版，已去除片頭。' : '前 ' + Math.floor(v.start || 0) + ' 秒是片頭，可以直接拖過去。')
             + '影片由 Google 雲端硬碟播放。';
-          this.player = { destroy() { stage.innerHTML = ''; }, pause() {}, play() {} };
         }
       };
       if (vids.length > 1) vids.forEach((v) => pick.append(h('button', { 'data-k': v.key, onclick: () => show(v) }, v.label)));

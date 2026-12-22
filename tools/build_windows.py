@@ -18,7 +18,7 @@ sys.path.insert(0, HERE)
 from pc import APP_ID, APP_NAME, APP_VERSION, AUTHOR  # noqa: E402
 
 ISCC = [os.path.expandvars(r"%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe"),
-        r"C:\Program Files (x86)\Inno Setup 6\ISCC.exe", r"C:\Program Files\Inno Setup 6\ISCC.exe"]
+        r"C:\Program Files (x86)\Inno Setup 6\ISCC.exe", r"C:\Program Files\Inno Setup 6\ISCC.exe", r"E:\AI Agent\Claude Code\tools\InnoSetup6\ISCC.exe"]
 PY = os.path.join(HERE, ".venv", "Scripts", "python.exe")
 ENV = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
 SITE_ITEMS = ["index.html", "manifest.webmanifest", "favicon.ico", "version.json", "css", "js", "icons",
