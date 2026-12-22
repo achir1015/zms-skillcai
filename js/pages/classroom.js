@@ -379,7 +379,7 @@
 
     // ================================================================ 實務示範（官方術科示範影片，去除片頭）
     // 影片不在程式裡：電腦版優先從使用者自己的資料夾播放（pc/server.py ref_folders），
-    // 其他情況用 Google 雲端硬碟的播放器（雲端共用設為「限制」，只有授權帳號看得到）。
+    // 其他情況用 Google 雲端硬碟的播放器（雲端網址只在密碼加密的清單裡，解鎖後直接播放）。
     // 影片清單 assets/officialdemo.enc.json 用密碼加密（tools/make_official_demo.py），輸入密碼才解得開。
     async demoList() {
       const saved = global.sessionStorage.getItem('sc.demo');
@@ -404,7 +404,7 @@
       const box = h('section', { class: 'card' });
       this.box.append(box);
       box.append(h('h2', {}, '🎥 實務示範　' + u.title),
-        h('p', { class: 'hint' }, '官方術科示範影片剪輯版，已去除片頭，直接從應檢人進場開始。影片有著作權，只供經 Google 授權的學員觀看，請勿下載或轉傳。',
+        h('p', { class: 'hint' }, '官方術科示範影片剪輯版，已去除片頭，直接從應檢人進場開始。影片有著作權，輸入密碼解鎖後觀看，請勿下載或轉傳。',
           h('b', {}, '考試以評審表為準。')));
       let list = await this.demoList();
       if (!list) {
@@ -443,36 +443,15 @@
           note.textContent = '從這台電腦的影片資料夾播放，已自動跳過前 ' + Math.floor(v.start || 0) + ' 秒片頭。';
           this.player = { destroy() { video.pause(); video.src = ''; }, pause() { video.pause(); }, play() { video.play(); } };
         } else {
-          // 雲端硬碟上的剪輯版設為「限制」：只有老師在 Google 雲端硬碟授權過的 Google 帳號能播放（Google 線上授權）
+          // 雲端硬碟上的剪輯版：網址只在密碼加密的清單裡，密碼解鎖後直接在這裡播放
           const view = 'https://drive.google.com/file/d/' + v.drive + '/view';
-          const frame = () => {
-            stage.innerHTML = '';
-            stage.append(h('iframe', { class: 'drive-frame', allow: 'autoplay; fullscreen', allowfullscreen: true,
-              src: 'https://drive.google.com/file/d/' + v.drive + '/preview' }));
-          };
-          const authed = global.localStorage.getItem('sc.gauth') === '1';
-          const steps = h('div', { class: 'gauth' },
-            h('h3', {}, '🔐 Google 線上授權'),
-            h('p', {}, '官方示範影片放在 Google 雲端硬碟，只有老師授權過的 Google 帳號才能播放。第一次觀看請照下面步驟：'),
-            h('ol', {},
-              h('li', {}, '按「① 用 Google 帳號開啟」，在瀏覽器登入你的 Google 帳號。'),
-              h('li', {}, '如果畫面出現「需要存取權」，按「要求存取權」，Google 會通知老師。'),
-              h('li', {}, '老師核准後，你會收到 Google 的通知信；重新整理就能播放。'),
-              h('li', {}, '回到這裡按「② 我已取得授權，在這裡播放」。之後就不用再做一次。')),
-            h('div', { class: 'row-flex' },
-              h('button', { class: 'primary', onclick: () => P.openUrl(view) }, '① 用 Google 帳號開啟'),
-              h('button', { onclick: () => { global.localStorage.setItem('sc.gauth', '1'); show(v); } }, '② 我已取得授權，在這裡播放')),
-            h('details', {}, h('summary', {}, '老師怎麼授權學員？'),
-              h('p', { class: 'small' }, '在 Google 雲端硬碟打開「實務示範剪輯版」資料夾 → 共用 → 輸入學員的 Gmail、權限選「檢視者」→ 傳送；或在 Google 寄來的「要求存取權」通知信按「共用」。一般存取權要保持「限制」，不要改成「知道連結的任何人」。')));
-          if (authed) {
-            frame();
-            stage.append(h('div', { class: 'row-flex small', style: 'margin-top:8px' },
-              h('span', { class: 'muted' }, '畫面顯示「需要存取權」或要登入？'),
-              h('button', { class: 'small', onclick: () => P.openUrl(view) }, '用 Google 帳號在瀏覽器開啟'),
-              h('button', { class: 'small', onclick: () => { global.localStorage.removeItem('sc.gauth'); show(v); } }, '看授權步驟')));
-          } else stage.append(steps);
+          stage.append(h('iframe', { class: 'drive-frame', allow: 'autoplay; fullscreen', allowfullscreen: true,
+            src: 'https://drive.google.com/file/d/' + v.drive + '/preview' }));
+          stage.append(h('div', { class: 'row-flex small', style: 'margin-top:8px' },
+            h('span', { class: 'muted' }, '畫面沒出來？'),
+            h('button', { class: 'small', onclick: () => P.openUrl(view) }, '在瀏覽器開啟影片')));
           note.textContent = (v.trimmed ? '剪輯版，已去除片頭。' : '前 ' + Math.floor(v.start || 0) + ' 秒是片頭，可以直接拖過去。')
-            + '影片由 Google 雲端硬碟播放，需要授權的 Google 帳號。';
+            + '影片由 Google 雲端硬碟播放。';
           this.player = { destroy() { stage.innerHTML = ''; }, pause() {}, play() {} };
         }
       };
