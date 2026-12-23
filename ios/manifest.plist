@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- iPad／iPhone 線上安裝（itms-services）。.ipa 放在 GitHub Release，檔名固定 ZMSSkillCAI-ios.ipa，所以永遠裝最新版 -->
+<!-- iPad／iPhone 線上安裝（itms-services）。.ipa 放在 GitHub Release，檔名固定 ZMSSkillCAI-ios.ipa，平常用 releases/latest/download；v0.2.1 的 iOS 檔尚未建好，暫時固定 v0.2.0，補上後改回 latest -->
 <plist version="1.0">
 <dict>
 	<key>items</key>
@@ -12,7 +12,7 @@
 					<key>kind</key>
 					<string>software-package</string>
 					<key>url</key>
-					<string>https://github.com/achir1015/zms-skillcai/releases/latest/download/ZMSSkillCAI-ios.ipa</string>
+					<string>https://github.com/achir1015/zms-skillcai/releases/download/v0.2.0/ZMSSkillCAI-ios.ipa</string>
 				</dict>
 				<dict>
 					<key>kind</key>
@@ -32,7 +32,7 @@
 				<key>bundle-identifier</key>
 				<string>com.achir.zmsskillcai</string>
 				<key>bundle-version</key>
-				<string>0.2.1</string>
+				<string>0.2.0</string>
 				<key>kind</key>
 				<string>software</string>
 				<key>title</key>
